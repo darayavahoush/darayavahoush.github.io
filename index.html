@@ -3,25 +3,27 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Ananya Sridhar — AI/ML Engineer: Speech AI, Agentic Systems, Autonomous Robotics</title>
-<meta name="description" content="Ananya Sridhar is an AI/ML engineer building production speech AI, zero-hallucination RAG, multi-agent workflows, and physics-backed autonomous robotics.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%2307090f'/%3E%3Crect x='18' y='38' width='12' height='24' rx='6' fill='%23ffc93c'/%3E%3Crect x='44' y='22' width='12' height='56' rx='6' fill='%232bd4a0'/%3E%3Crect x='70' y='34' width='12' height='32' rx='6' fill='%23ff6fb1'/%3E%3C/svg%3E">
+<title>Ananya Sridhar — AI/ML Systems Architect · Speech AI, Agentic RAG, Autonomous Robotics</title>
+<meta name="description" content="Ananya Sridhar is an AI/ML engineer shipping sub-300ms 8-language Speech AI, zero-hallucination RAG, multi-agent workflows, and physics-backed autonomous robotics.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23f8fafc'/%3E%3Cstop offset='50%25' stop-color='%23e5c17b'/%3E%3Cstop offset='100%25' stop-color='%2367e8f9'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100' height='100' rx='24' fill='%2305060a'/%3E%3Crect x='18' y='38' width='12' height='24' rx='6' fill='url(%23g)'/%3E%3Crect x='44' y='20' width='12' height='60' rx='6' fill='%23e5c17b'/%3E%3Crect x='70' y='32' width='12' height='36' rx='6' fill='%2367e8f9'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#07090f;
-  --surface:#0f1320;
-  --surface2:#151b2d;
+  --bg:#05060a;
+  --surface:#0c0f17;
+  --surface2:#121723;
   --ink:#f8fafc;
-  --body:#cbd5e1;
+  --body:#d1d9e6;
   --mut:#94a3b8;
-  --line:rgba(255,255,255,0.11);
-  --mint:#2bd4a0;
-  --sun:#ffc93c;
-  --pink:#ff6fb1;
-  --violet:#8b7bff;
+  --line:rgba(255,255,255,0.13);
+  --line-bright:rgba(255,255,255,0.28);
+  --gold:#e5c17b;
+  --gold-hi:#f7e2b0;
+  --chrome:#e2e8f0;
+  --cyan:#67e8f9;
+  --violet:#a78bfa;
   --h:"Space Grotesk",system-ui,sans-serif;
   --b:"Plus Jakarta Sans",system-ui,-apple-system,sans-serif;
   --m:"JetBrains Mono",ui-monospace,monospace;
@@ -30,118 +32,241 @@
 html{scroll-behavior:smooth;background:var(--bg);color:var(--ink)}
 body{
   margin:0;background:var(--bg);color:var(--body);
-  font:16.5px/1.68 var(--b);-webkit-font-smoothing:antialiased;overflow-x:hidden;
+  font:16px/1.65 var(--b);-webkit-font-smoothing:antialiased;overflow-x:hidden;
 }
 a{color:inherit}
-:focus-visible{outline:2px solid var(--mint);outline-offset:3px;border-radius:6px}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:8px}
 
+/* Brushed Obsidian & Metallic Ambient Field */
 .bg-grid{
-  position:fixed;inset:0;z-index:-2;pointer-events:none;
+  position:fixed;inset:0;z-index:-3;pointer-events:none;
   background-image:
-    linear-gradient(to right,rgba(255,255,255,0.028) 1px,transparent 1px),
-    linear-gradient(to bottom,rgba(255,255,255,0.028) 1px,transparent 1px);
-  background-size:48px 48px;
-  mask-image:radial-gradient(ellipse 85% 65% at 50% 10%,#000 35%,transparent 100%);
+    linear-gradient(to right,rgba(255,255,255,0.03) 1px,transparent 1px),
+    linear-gradient(to bottom,rgba(255,255,255,0.03) 1px,transparent 1px);
+  background-size:44px 44px;
+  mask-image:radial-gradient(ellipse 85% 65% at 50% 8%,#000 30%,transparent 100%);
 }
 .bg-glow{
-  position:fixed;inset:0;z-index:-1;pointer-events:none;
+  position:fixed;inset:0;z-index:-2;pointer-events:none;
   background:
-    radial-gradient(640px circle at 12% 8%,rgba(43,212,160,0.09),transparent 60%),
-    radial-gradient(560px circle at 88% 18%,rgba(139,123,255,0.11),transparent 60%);
+    radial-gradient(720px circle at 15% 6%,rgba(229,193,123,0.10),transparent 60%),
+    radial-gradient(660px circle at 85% 12%,rgba(103,232,249,0.09),transparent 60%),
+    radial-gradient(540px circle at 50% 88%,rgba(167,139,250,0.07),transparent 65%);
 }
 
-.w{max-width:1180px;margin:0 auto;padding:0 24px}
+/* Metallic Surface Mixin */
+.metal{
+  position:relative;
+  background:linear-gradient(155deg,rgba(24,29,42,0.92) 0%,rgba(11,14,22,0.97) 58%,rgba(18,22,33,0.94) 100%);
+  border:1px solid var(--line);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.18),
+    inset 0 -1px 0 rgba(0,0,0,0.6),
+    0 20px 50px rgba(0,0,0,0.5);
+  overflow:hidden;
+}
+.metal::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(520px circle at var(--mx,50%) var(--my,0%),rgba(255,255,255,0.11),transparent 42%);
+  opacity:0;transition:opacity .25s ease;
+}
+.metal:hover::before{opacity:1}
+.metal:hover{border-color:rgba(229,193,123,0.45)}
 
-/* Sticky Glass Nav */
+.chrome-text{
+  background:linear-gradient(125deg,#ffffff 0%,#cbd5e1 28%,#f8fafc 48%,#e5c17b 74%,#ffffff 100%);
+  background-size:200% auto;
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  animation:shine 8s linear infinite;
+}
+@keyframes shine{to{background-position:200% center}}
+
+.w{max-width:1200px;margin:0 auto;padding:0 24px}
+
+/* Floating Titanium Command Nav */
 nav{
   position:sticky;top:14px;z-index:100;
-  margin:14px auto 0;max-width:1180px;padding:12px 22px;
-  display:flex;justify-content:space-between;align-items:center;gap:16px;
-  background:rgba(11,15,26,0.84);backdrop-filter:blur(16px);
-  border:1px solid var(--line);border-radius:99px;
+  margin:14px auto 0;max-width:1200px;padding:11px 20px;
+  display:flex;justify-content:space-between;align-items:center;gap:14px;
+  background:linear-gradient(180deg,rgba(20,25,36,0.88),rgba(9,11,17,0.92));
+  backdrop-filter:blur(18px);
+  border:1px solid var(--line-bright);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,0.2),0 16px 40px rgba(0,0,0,0.55);
+  border-radius:99px;
 }
 nav .me{
-  font:700 18px var(--h);color:var(--ink);letter-spacing:-0.02em;
+  font:700 17px var(--h);color:var(--ink);letter-spacing:-0.02em;
   display:flex;align-items:center;gap:10px;text-decoration:none;white-space:nowrap;
 }
-.status-dot{width:8px;height:8px;border-radius:50%;background:var(--mint);box-shadow:0 0 12px var(--mint);animation:pulse 2s infinite}
+.status-dot{width:8px;height:8px;border-radius:50%;background:var(--gold);box-shadow:0 0 12px var(--gold);animation:pulse 2.2s infinite}
 @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(1.3)}}
-.nav-links{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
-.nav-links a{text-decoration:none;font:600 14.5px var(--h);color:var(--body);transition:color .2s}
-.nav-links a:hover{color:var(--mint)}
-.nav-cta{padding:8px 16px;border-radius:99px;background:var(--mint);color:#07090f !important;font:700 13.5px var(--h) !important}
-.nav-cta:hover{background:var(--sun)}
+.nav-links{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.nav-links a{text-decoration:none;font:600 14px var(--h);color:var(--body);transition:color .2s}
+.nav-links a:hover{color:var(--gold-hi)}
+.cmd-btn{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:7px 13px;border-radius:99px;cursor:pointer;
+  background:rgba(255,255,255,0.06);border:1px solid var(--line-bright);
+  color:var(--ink);font:600 12px var(--m);transition:all .2s;
+}
+.cmd-btn:hover{border-color:var(--gold);background:rgba(229,193,123,0.14);color:var(--gold-hi)}
+.cmd-kbd{padding:2px 6px;border-radius:5px;background:rgba(0,0,0,0.5);border:1px solid var(--line);font-size:11px;color:var(--gold)}
+.nav-cta{
+  padding:8px 17px;border-radius:99px;text-decoration:none;
+  background:linear-gradient(135deg,var(--gold-hi),var(--gold) 55%,#b8893a);
+  color:#05060a !important;font:700 13.5px var(--h) !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,0.6),0 4px 18px rgba(229,193,123,0.3);
+}
+.nav-cta:hover{filter:brightness(1.08);transform:translateY(-1px)}
 
-/* Hero */
+/* Hero: Asymmetric Precision Showcase */
 .hero{
-  display:grid;grid-template-columns:1.15fr 0.85fr;gap:36px;align-items:center;
-  padding:48px 0 28px;
+  display:grid;grid-template-columns:1.15fr 0.85fr;gap:34px;align-items:center;
+  padding:40px 0 22px;
 }
 .eyebrow{
   display:inline-flex;align-items:center;gap:8px;
-  font:700 12px var(--m);text-transform:uppercase;letter-spacing:.08em;
-  color:var(--mint);padding:6px 12px;border-radius:99px;
-  background:rgba(43,212,160,0.09);border:1px solid rgba(43,212,160,0.3);
-  margin-bottom:18px;
+  font:700 11.5px var(--m);text-transform:uppercase;letter-spacing:.09em;
+  color:var(--gold-hi);padding:6px 13px;border-radius:99px;
+  background:linear-gradient(90deg,rgba(229,193,123,0.14),rgba(103,232,249,0.08));
+  border:1px solid rgba(229,193,123,0.38);
+  margin-bottom:16px;
 }
 h1{
-  font:700 clamp(38px,5.4vw,64px)/1.06 var(--h);
+  font:700 clamp(38px,5.2vw,64px)/1.04 var(--h);
   color:var(--ink);letter-spacing:-0.03em;margin:0;
 }
-h1 em{
-  font-style:normal;
-  background:linear-gradient(110deg,var(--mint),#60a5fa,var(--pink));
-  -webkit-background-clip:text;background-clip:text;color:transparent;
-}
-.sub{font-size:18px;line-height:1.65;color:var(--body);max-width:38em;margin:18px 0 0}
-.live{display:flex;flex-wrap:wrap;gap:9px;margin:24px 0 0}
-.live a{
-  display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:99px;
-  background:var(--surface);border:1px solid var(--line);color:var(--ink);
-  font:600 13.5px var(--h);text-decoration:none;transition:all .2s ease;
-}
-.live a::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--mint)}
-.live a:hover{border-color:var(--mint);background:rgba(43,212,160,0.12);transform:translateY(-2px)}
+.sub{font-size:17.5px;line-height:1.62;color:var(--body);max-width:39em;margin:16px 0 0}
 
-/* 3D Stage */
-.stage-card{
-  position:relative;border-radius:22px;border:1px solid var(--line);
-  background:radial-gradient(circle at 50% 45%,#151b32 0%,#080a12 100%);
-  overflow:hidden;min-height:390px;
-  box-shadow:0 24px 70px rgba(0,0,0,0.55);
+/* Instant Track Switcher (Zero Digging) */
+.lens-box{
+  margin-top:22px;padding:14px 16px;border-radius:16px;
+  background:linear-gradient(145deg,rgba(20,25,38,0.85),rgba(10,12,18,0.95));
+  border:1px solid var(--line);box-shadow:inset 0 1px 0 rgba(255,255,255,0.12);
 }
-#hero3d{display:block;width:100%;height:390px;cursor:grab}
+.lens-head{
+  display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;
+  font:700 11.5px var(--m);color:var(--gold);letter-spacing:.06em;text-transform:uppercase;
+  margin-bottom:10px;
+}
+.lens-tabs{display:flex;gap:7px;flex-wrap:wrap}
+.lens-btn{
+  border:1px solid var(--line);background:rgba(255,255,255,0.04);color:var(--body);
+  font:600 12.5px var(--h);padding:7px 13px;border-radius:99px;cursor:pointer;transition:all .18s;
+}
+.lens-btn:hover{border-color:var(--gold);color:var(--ink)}
+.lens-btn.active{
+  background:linear-gradient(135deg,#f8fafc,#cbd5e1);color:#05060a;border-color:#fff;
+  box-shadow:0 2px 12px rgba(255,255,255,0.2);
+}
+.lens-summary{
+  margin-top:11px;padding-top:11px;border-top:1px solid var(--line);
+  display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;
+  font-size:13.5px;color:var(--ink);
+}
+.lens-cta{
+  display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:99px;
+  background:rgba(229,193,123,0.15);border:1px solid rgba(229,193,123,0.45);
+  color:var(--gold-hi);font:700 12px var(--m);text-decoration:none;white-space:nowrap;
+}
+.lens-cta:hover{background:var(--gold);color:#05060a}
+
+/* Live Quick-Launch Strip */
+.live{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0}
+.live a{
+  display:inline-flex;align-items:center;gap:7px;padding:7px 12px;border-radius:99px;
+  background:rgba(15,19,29,0.9);border:1px solid var(--line);color:var(--ink);
+  font:600 12.5px var(--h);text-decoration:none;transition:all .2s ease;
+}
+.live a::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--cyan);box-shadow:0 0 8px var(--cyan)}
+.live a:hover{border-color:var(--gold);background:rgba(229,193,123,0.12);transform:translateY(-2px)}
+
+/* 3D Liquid Chrome Stage */
+.stage-card{
+  position:relative;border-radius:22px;border:1px solid var(--line-bright);
+  background:radial-gradient(circle at 50% 42%,#1c2233 0%,#090b12 68%,#05060a 100%);
+  overflow:hidden;min-height:410px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,0.22),0 28px 80px rgba(0,0,0,0.68);
+}
+#hero3d{display:block;width:100%;height:410px;cursor:grab}
 #hero3d:active{cursor:grabbing}
 .hud-top{
   position:absolute;top:14px;left:14px;right:14px;
   display:flex;justify-content:space-between;align-items:center;pointer-events:none;
   font:600 11px var(--m);color:var(--ink);
 }
-.hud-badge{padding:5px 10px;border-radius:99px;background:rgba(7,9,15,0.82);border:1px solid var(--line)}
+.hud-badge{
+  padding:5px 11px;border-radius:99px;
+  background:rgba(8,10,16,0.82);backdrop-filter:blur(8px);
+  border:1px solid var(--line-bright);color:var(--gold-hi);
+}
 .hud-modes{position:absolute;bottom:14px;left:14px;right:14px;display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
 .mode-btn{
-  border:1px solid var(--line);background:rgba(7,9,15,0.86);color:var(--body);
+  border:1px solid var(--line-bright);background:rgba(8,10,16,0.86);color:var(--body);
   font:700 11px var(--m);padding:7px 12px;border-radius:99px;cursor:pointer;transition:all .2s;
 }
-.mode-btn.active{color:#07090f !important;background:var(--mint);border-color:var(--mint)}
-.mode-btn:hover:not(.active){color:var(--ink);border-color:var(--mint);background:rgba(255,255,255,0.10)}
+.mode-btn.active{
+  color:#05060a !important;
+  background:linear-gradient(135deg,var(--gold-hi),var(--gold));
+  border-color:var(--gold-hi);
+}
+.mode-btn:hover:not(.active){color:var(--ink);border-color:var(--cyan);background:rgba(255,255,255,0.10)}
 
-/* Metrics & Capabilities Pillar Strip */
-.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:26px 0 0}
-.metric{padding:18px 20px;border-radius:16px;background:var(--surface);border:1px solid var(--line)}
-.metric b{display:block;font:700 clamp(24px,2.8vw,32px)/1.1 var(--h);color:var(--ink)}
-.metric span{display:block;margin-top:5px;font:600 12px var(--m);color:var(--mut);text-transform:uppercase;letter-spacing:.04em}
+/* Engraved Metallic Proof Plaques */
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:24px 0 0}
+.metric{padding:18px 20px;border-radius:16px}
+.metric b{
+  display:block;font:700 clamp(25px,2.8vw,34px)/1.08 var(--h);
+  background:linear-gradient(135deg,#ffffff 15%,#e5c17b 90%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.metric span{display:block;margin-top:5px;font:600 11.5px var(--m);color:var(--mut);text-transform:uppercase;letter-spacing:.05em}
 
-.pillars{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:18px 0 0}
-.pillar{padding:18px 20px;border-radius:16px;background:var(--surface2);border:1px solid var(--line)}
-.pillar small{font:700 11px var(--m);color:var(--mint);letter-spacing:.06em;text-transform:uppercase}
-.pillar h3{font:700 17px/1.25 var(--h);color:var(--ink);margin:6px 0}
-.pillar p{margin:0;font-size:14px;line-height:1.55;color:var(--body)}
+/* Interactive Skill-to-Proof Console (Zero Digging) */
+section{padding:64px 0 0}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:24px}
+h2{font:700 clamp(28px,3.5vw,38px)/1.1 var(--h);color:var(--ink);letter-spacing:-0.025em;margin:0}
+.lede{color:var(--mut);max-width:44em;margin:6px 0 0;font-size:15.5px}
 
-section{padding:68px 0 0}
-.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:26px}
-h2{font:700 clamp(28px,3.6vw,38px)/1.1 var(--h);color:var(--ink);letter-spacing:-0.025em;margin:0}
-.lede{color:var(--mut);max-width:42em;margin:6px 0 0;font-size:16px}
+.matrix-wrap{display:grid;grid-template-columns:0.95fr 1.35fr;gap:18px;align-items:stretch}
+.matrix-tabs{display:flex;flex-direction:column;gap:10px}
+.m-tab{
+  text-align:left;padding:16px 18px;border-radius:16px;cursor:pointer;
+  background:linear-gradient(145deg,rgba(18,22,33,0.9),rgba(9,11,17,0.96));
+  border:1px solid var(--line);color:var(--body);transition:all .2s;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,0.1);
+}
+.m-tab small{display:block;font:700 11px var(--m);color:var(--gold);letter-spacing:.06em;text-transform:uppercase}
+.m-tab strong{display:block;font:700 17px var(--h);color:var(--ink);margin-top:4px}
+.m-tab span{display:block;font-size:13px;color:var(--mut);margin-top:2px}
+.m-tab:hover{border-color:rgba(229,193,123,0.45)}
+.m-tab.active{
+  border-color:var(--gold);
+  background:linear-gradient(145deg,rgba(36,33,26,0.92),rgba(14,17,26,0.98));
+  box-shadow:inset 0 1px 0 rgba(247,226,176,0.3),0 10px 30px rgba(0,0,0,0.45);
+}
+
+.matrix-panel{border-radius:20px;padding:26px 28px;display:flex;flex-direction:column;justify-content:space-between}
+.mp-kicker{font:700 11.5px var(--m);color:var(--cyan);letter-spacing:.08em;text-transform:uppercase}
+.mp-title{font:700 26px/1.2 var(--h);color:var(--ink);margin:8px 0 10px}
+.mp-desc{font-size:15.5px;color:var(--body);margin:0 0 18px}
+.mp-metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:18px}
+.mp-stat{padding:12px 14px;border-radius:12px;background:rgba(255,255,255,0.035);border:1px solid var(--line)}
+.mp-stat b{display:block;font:700 18px var(--h);color:var(--gold-hi)}
+.mp-stat span{display:block;font:600 11px var(--m);color:var(--mut);margin-top:2px}
+.mp-proof{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.mp-chip{
+  font:600 12px var(--m);padding:5px 10px;border-radius:8px;
+  background:rgba(103,232,249,0.08);border:1px solid rgba(103,232,249,0.28);color:var(--cyan);
+}
+.mp-actions{display:flex;gap:10px;flex-wrap:wrap;padding-top:14px;border-top:1px solid var(--line)}
+.mp-btn{
+  padding:9px 16px;border-radius:99px;font:700 13px var(--h);text-decoration:none;cursor:pointer;
+  background:linear-gradient(135deg,#f8fafc,#cbd5e1);color:#05060a;border:none;
+}
+.mp-btn:hover{background:linear-gradient(135deg,var(--gold-hi),var(--gold))}
+.mp-btn.ghost{background:rgba(255,255,255,0.06);color:var(--ink);border:1px solid var(--line-bright)}
+.mp-btn.ghost:hover{border-color:var(--gold);color:var(--gold-hi);background:rgba(229,193,123,0.12)}
 
 /* Filter Pills */
 .filters{display:flex;gap:8px;flex-wrap:wrap}
@@ -149,105 +274,141 @@ h2{font:700 clamp(28px,3.6vw,38px)/1.1 var(--h);color:var(--ink);letter-spacing:
   border:1px solid var(--line);background:var(--surface);color:var(--body);
   font:600 13.5px var(--h);padding:8px 16px;border-radius:99px;cursor:pointer;transition:all .2s;
 }
-.f-btn.active,.f-btn:hover{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-
-/* Experience */
-.exp-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
-.exp-card{
-  background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:26px;
-  display:flex;flex-direction:column;justify-content:space-between;
+.f-btn.active,.f-btn:hover{
+  background:linear-gradient(135deg,var(--gold-hi),var(--gold));
+  color:#05060a;border-color:var(--gold-hi);
 }
-.exp-card:hover{border-color:rgba(43,212,160,0.45)}
+
+/* Experience Cards */
+.exp-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.exp-card{border-radius:20px;padding:26px;display:flex;flex-direction:column;justify-content:space-between}
 .exp-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
 .exp-card h3{font:700 22px var(--h);color:var(--ink);margin:0}
-.exp-role{font:600 15px var(--h);color:var(--mint);margin:4px 0 2px}
-.dt{font:600 12.5px var(--m);color:var(--sun);margin-bottom:12px}
+.exp-role{font:600 15px var(--h);color:var(--gold-hi);margin:4px 0 2px}
+.dt{font:600 12.5px var(--m);color:var(--cyan);margin-bottom:12px}
 .bl{margin:0 0 16px;padding-left:18px;color:var(--body);font-size:15px}.bl li{margin:7px 0}
 
-/* 2-Column Visual Project Cards */
+/* 2-Column Metallic Bezel Project Cards */
 .proj-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
-.p{
-  background:var(--surface);border:1px solid var(--line);border-radius:20px;
-  overflow:hidden;display:flex;flex-direction:column;
-  transition:border-color .2s, transform .2s;
-}
-.p:hover{border-color:rgba(43,212,160,0.5);transform:translateY(-2px)}
+.p{border-radius:20px;display:flex;flex-direction:column;transition:border-color .2s,transform .2s}
+.p:hover{transform:translateY(-3px)}
 .p.hidden{display:none}
-.p-media{background:#05070d;border-bottom:1px solid var(--line);position:relative}
-.img-wrap{position:relative;cursor:zoom-in;overflow:hidden;aspect-ratio:16/9;background:#05070d}
-.img-wrap img{display:block;width:100%;height:100%;object-fit:cover;object-position:top center;transition:transform .3s ease}
+.p.spotlight{border-color:var(--gold);box-shadow:0 0 0 1px rgba(229,193,123,0.45),0 20px 50px rgba(229,193,123,0.12)}
+.p-media{background:#040508;border-bottom:1px solid var(--line);position:relative}
+.img-wrap{position:relative;cursor:zoom-in;overflow:hidden;aspect-ratio:16/9;background:#040508}
+.img-wrap img{display:block;width:100%;height:100%;object-fit:cover;object-position:top center;transition:transform .35s ease}
 .img-wrap:hover img{transform:scale(1.03)}
 .zoom-badge{
-  position:absolute;bottom:10px;right:10px;background:rgba(7,9,15,0.86);
-  color:#fff;font:600 11px var(--m);padding:4px 10px;border-radius:99px;border:1px solid var(--line);pointer-events:none;
+  position:absolute;bottom:10px;right:10px;background:rgba(5,6,10,0.88);
+  color:var(--gold-hi);font:600 11px var(--m);padding:4px 10px;border-radius:99px;
+  border:1px solid rgba(229,193,123,0.35);pointer-events:none;
 }
-.gallery-tabs{display:flex;gap:6px;flex-wrap:wrap;padding:8px 12px;background:#0a0d17;border-top:1px solid var(--line)}
+.gallery-tabs{display:flex;gap:6px;flex-wrap:wrap;padding:8px 12px;background:#090b12;border-top:1px solid var(--line)}
 .gallery-tab{
   border:1px solid var(--line);background:rgba(255,255,255,0.05);color:var(--body);
   font:600 11.5px var(--h);padding:4px 10px;border-radius:99px;cursor:pointer;transition:all .15s;
 }
-.gallery-tab.active,.gallery-tab:hover{background:var(--sun);color:#07090f;border-color:var(--sun)}
+.gallery-tab.active,.gallery-tab:hover{background:var(--gold);color:#05060a;border-color:var(--gold)}
 
 .p-body{padding:22px 24px 24px;display:flex;flex-direction:column;flex:1}
 .p-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:8px}
-.p h4{font:700 21px/1.25 var(--h);color:var(--ink);margin:0}
+.p h4{font:700 20.5px/1.25 var(--h);color:var(--ink);margin:0}
 .p-badge{
   font:700 11px var(--m);padding:4px 9px;border-radius:99px;white-space:nowrap;
-  background:rgba(43,212,160,0.12);border:1px solid rgba(43,212,160,0.35);color:var(--mint);
+  background:rgba(229,193,123,0.12);border:1px solid rgba(229,193,123,0.4);color:var(--gold-hi);
 }
-.p p{margin:0 0 14px;color:var(--body);font-size:15px;line-height:1.62;flex:1}
+.p p{margin:0 0 14px;color:var(--body);font-size:14.8px;line-height:1.6;flex:1}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 16px;padding:0;list-style:none}
 .tags li{
   font:600 11.5px var(--m);color:var(--ink);padding:4px 9px;border-radius:6px;
-  background:var(--surface2);border:1px solid var(--line);
+  background:rgba(255,255,255,0.05);border:1px solid var(--line);
 }
-.lk{display:flex;gap:12px;font:600 14px var(--h);flex-wrap:wrap;align-items:center}
-.lk a{color:var(--mint);text-decoration:none}
+.lk{display:flex;gap:12px;font:600 13.5px var(--h);flex-wrap:wrap;align-items:center}
+.lk a{color:var(--cyan);text-decoration:none}
 .lk a:hover{text-decoration:underline}
 .lk a.go{
-  background:var(--ink);color:var(--bg);padding:7px 14px;border-radius:99px;
-  display:inline-flex;align-items:center;gap:7px;text-decoration:none;
+  background:linear-gradient(135deg,#f8fafc,#cbd5e1);color:#05060a;padding:7px 14px;border-radius:99px;
+  display:inline-flex;align-items:center;gap:7px;text-decoration:none;font-weight:700;
 }
-.lk a.go::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--mint)}
-.lk a.go:hover{background:var(--mint);color:#07090f}
+.lk a.go::before{content:"";width:7px;height:7px;border-radius:50%;background:#05060a}
+.lk a.go:hover{background:linear-gradient(135deg,var(--gold-hi),var(--gold))}
 
-/* Skills, Education, Resumes */
+/* Skills, Education, Resume Vault */
 .sk2{display:grid;grid-template-columns:200px 1fr;gap:14px 28px}
-.sk2 b{font:700 13px var(--m);color:var(--sun);padding-top:8px;text-transform:uppercase;letter-spacing:.05em}
+.sk2 b{font:700 12.5px var(--m);color:var(--gold);padding-top:8px;text-transform:uppercase;letter-spacing:.05em}
 .sk2 div{display:flex;flex-wrap:wrap;gap:8px}
-.sk2 span{padding:7px 14px;border-radius:99px;background:var(--surface);border:1px solid var(--line);color:var(--ink);font:500 14px var(--b)}
+.sk2 span{
+  padding:7px 14px;border-radius:99px;
+  background:linear-gradient(145deg,rgba(22,27,39,0.9),rgba(11,14,22,0.95));
+  border:1px solid var(--line);color:var(--ink);font:500 13.5px var(--b);
+}
 
-.rs{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
-.rs a{display:block;padding:20px;border-radius:16px;background:var(--surface);border:1px solid var(--line);text-decoration:none;transition:all .2s}
-.rs a:hover{border-color:var(--mint);transform:translateY(-2px)}
+.rs{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.rs a{display:block;padding:20px;border-radius:16px;text-decoration:none;transition:all .2s}
+.rs a:hover{transform:translateY(-2px)}
 .rs b{display:block;font:700 17px var(--h);color:var(--ink)}
-.rs small{display:block;margin-top:4px;color:var(--mut);font-size:13.5px}
+.rs small{display:block;margin-top:4px;color:var(--mut);font-size:13px}
+.rs .ats{
+  display:inline-block;margin-top:10px;font:700 11px var(--m);color:var(--gold-hi);
+  padding:3px 8px;border-radius:99px;background:rgba(229,193,123,0.12);border:1px solid rgba(229,193,123,0.35);
+}
 
-.contact{margin:76px 0 0;padding:48px 0 64px;border-top:1px solid var(--line)}
+.contact{margin:72px 0 0;padding:48px 0 64px;border-top:1px solid var(--line)}
 .contact h2{font-size:clamp(30px,4.5vw,48px)}
 .btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
-.btn{padding:13px 22px;border-radius:99px;font:600 15px var(--h);text-decoration:none;border:1px solid var(--line);background:var(--surface);color:var(--ink);transition:all .2s}
-.btn.f{background:var(--mint);color:#07090f;border-color:var(--mint)}
-.btn:hover{background:var(--sun);color:#07090f;border-color:var(--sun)}
+.btn{
+  padding:13px 22px;border-radius:99px;font:600 15px var(--h);text-decoration:none;
+  border:1px solid var(--line-bright);background:var(--surface);color:var(--ink);transition:all .2s;
+}
+.btn.f{
+  background:linear-gradient(135deg,var(--gold-hi),var(--gold));color:#05060a;border-color:var(--gold-hi);
+  font-weight:700;
+}
+.btn:hover{background:var(--ink);color:#05060a;border-color:var(--ink)}
+
+/* Command Palette Modal (Cmd/Ctrl + K) */
+.cmd-modal{
+  position:fixed;inset:0;background:rgba(4,5,9,0.85);backdrop-filter:blur(12px);
+  z-index:10001;display:none;align-items:flex-start;justify-content:center;padding:10vh 16px 20px;
+}
+.cmd-modal.open{display:flex}
+.cmd-box{
+  width:min(640px,100%);border-radius:18px;padding:16px;
+  background:linear-gradient(160deg,#151a26,#090b11);border:1px solid var(--line-bright);
+  box-shadow:0 30px 90px rgba(0,0,0,0.8);
+}
+.cmd-input{
+  width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--line-bright);
+  background:#05060a;color:var(--ink);font:500 15px var(--b);outline:none;
+}
+.cmd-input:focus{border-color:var(--gold)}
+.cmd-list{margin-top:10px;max-height:320px;overflow-y:auto;display:flex;flex-direction:column;gap:4px}
+.cmd-item{
+  display:flex;justify-content:space-between;align-items:center;gap:12px;
+  padding:10px 12px;border-radius:10px;text-decoration:none;color:var(--ink);
+  font:600 14px var(--h);cursor:pointer;border:1px solid transparent;background:transparent;text-align:left;width:100%;
+}
+.cmd-item:hover{background:rgba(229,193,123,0.12);border-color:rgba(229,193,123,0.35)}
+.cmd-item span{font:600 11.5px var(--m);color:var(--gold)}
 
 /* Lightbox */
-.lightbox{position:fixed;inset:0;background:rgba(5,6,11,0.94);backdrop-filter:blur(12px);z-index:10000;display:none;align-items:center;justify-content:center;padding:20px}
+.lightbox{position:fixed;inset:0;background:rgba(4,5,9,0.94);backdrop-filter:blur(12px);z-index:10000;display:none;align-items:center;justify-content:center;padding:20px}
 .lightbox.open{display:flex}
 .lightbox-content{position:relative;max-width:95vw;max-height:94vh;display:flex;flex-direction:column;align-items:center}
-.lightbox-img{max-width:100%;max-height:82vh;border-radius:12px;border:1px solid var(--line);object-fit:contain}
+.lightbox-img{max-width:100%;max-height:82vh;border-radius:12px;border:1px solid var(--line-bright);object-fit:contain}
 .lightbox-caption{margin-top:14px;color:var(--ink);font:600 14.5px var(--h);text-align:center;max-width:820px}
-.lightbox-close{position:absolute;top:-16px;right:-16px;width:38px;height:38px;border-radius:50%;background:var(--sun);color:#07090f;font-size:24px;line-height:1;font-weight:800;border:none;cursor:pointer}
+.lightbox-close{position:absolute;top:-16px;right:-16px;width:38px;height:38px;border-radius:50%;background:var(--gold);color:#05060a;font-size:24px;line-height:1;font-weight:800;border:none;cursor:pointer}
 
-@media (max-width:960px){
-  .hero,.exp-grid,.proj-grid{grid-template-columns:1fr}
-  .metrics,.pillars{grid-template-columns:repeat(2,1fr)}
+@media (max-width:980px){
+  .hero,.exp-grid,.proj-grid,.matrix-wrap{grid-template-columns:1fr}
+  .metrics,.rs{grid-template-columns:repeat(2,1fr)}
   .sk2{grid-template-columns:1fr}
 }
 @media (max-width:560px){
-  nav{border-radius:16px;padding:12px 16px}
-  .metrics,.pillars{grid-template-columns:1fr}
+  nav{border-radius:16px;padding:11px 14px}
+  .metrics,.rs,.mp-metrics{grid-template-columns:1fr}
 }
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.status-dot{animation:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.status-dot,.chrome-text{animation:none}}
 </style>
 </head>
 <body>
@@ -257,10 +418,11 @@ h2{font:700 clamp(28px,3.6vw,38px)/1.1 var(--h);color:var(--ink);letter-spacing:
 <nav>
   <a class="me" href="#top"><span class="status-dot"></span>Ananya Sridhar</a>
   <div class="nav-links">
+    <a href="#capabilities">Capabilities</a>
     <a href="#experience">Experience</a>
     <a href="#work">Systems</a>
-    <a href="#skills">Stack</a>
     <a href="#resume">Resumes</a>
+    <button type="button" class="cmd-btn" onclick="openCmd()" title="Quick Jump (Cmd/Ctrl + K)">Quick Jump <span class="cmd-kbd">⌘K</span></button>
     <a class="nav-cta" href="#contact">Hire / Connect</a>
   </div>
 </nav>
@@ -268,38 +430,86 @@ h2{font:700 clamp(28px,3.6vw,38px)/1.1 var(--h);color:var(--ink);letter-spacing:
 <div class="w">
   <header class="hero" id="top">
     <div>
-      <div class="eyebrow">AI/ML Engineer · Speech AI · Agentic RAG · Robotics</div>
-      <h1>I build AI systems that <em>listen, plan, and act</em>.</h1>
-      <p class="sub">Full-Stack AI/ML Engineer in Mumbai shipping zero-hallucination RAG, sub-300ms 8-language Speech AI, and physics-backed autonomous robotics to production.</p>
+      <div class="eyebrow">AI/ML Systems Architect · Speech AI · Agentic RAG · Robotics</div>
+      <h1>Engineered to <span class="chrome-text">listen, reason, and act</span> at scale.</h1>
+      <p class="sub">Full-Stack AI/ML Engineer in Mumbai shipping sub-300ms 8-language Speech AI, zero-hallucination RAG for 10,000+ users, and physics-backed autonomous robotics.</p>
+
+      <!-- Instant Track Selector: Zero Digging -->
+      <div class="lens-box" aria-label="Role Track Selector">
+        <div class="lens-head">
+          <span>INSTANT TRACK FILTER — WHAT ARE YOU LOOKING FOR?</span>
+          <span style="color:var(--cyan)">1-CLICK PROOF</span>
+        </div>
+        <div class="lens-tabs" id="lens-tabs">
+          <button type="button" class="lens-btn active" data-lens="all">All Capabilities</button>
+          <button type="button" class="lens-btn" data-lens="speech">Speech &amp; Audio AI</button>
+          <button type="button" class="lens-btn" data-lens="rag">RAG &amp; Agentic Evals</button>
+          <button type="button" class="lens-btn" data-lens="robotics">Robotics &amp; Edge CV</button>
+        </div>
+        <div class="lens-summary" id="lens-summary">
+          <span>Showing <strong>12 production &amp; research systems</strong> across Speech AI, RAG/Evals, and Autonomous Robotics.</span>
+          <a class="lens-cta" href="resumes/Ananya_Sridhar_Resume_Master.pdf" download>Download Master CV ↓</a>
+        </div>
+      </div>
+
       <div class="live" id="live" aria-label="Live deployed systems"></div>
     </div>
+
     <div class="stage-card">
       <div class="hud-top">
-        <span class="hud-badge" id="hud-label">SYS // 3D ACOUSTIC CORE</span>
-        <span class="hud-badge">WEBGL // INTERACTIVE</span>
+        <span class="hud-badge" id="hud-label">CORE // LIQUID CHROME ACOUSTICS</span>
+        <span class="hud-badge">WEBGL · PBR METALLIC</span>
       </div>
-      <canvas id="hero3d" aria-label="Interactive 3D AI Systems Visualization"></canvas>
+      <canvas id="hero3d" aria-label="Interactive 3D Metallic AI Core"></canvas>
       <div class="hud-modes" role="tablist" aria-label="3D Visualization Modes">
-        <button type="button" class="mode-btn active" data-mode="speech">01 SPEECH WAVE</button>
-        <button type="button" class="mode-btn" data-mode="agent">02 AGENT GRAPH</button>
-        <button type="button" class="mode-btn" data-mode="robotics">03 LIDAR SWARM</button>
+        <button type="button" class="mode-btn active" data-mode="speech">01 ACOUSTIC CORE</button>
+        <button type="button" class="mode-btn" data-mode="agent">02 AGENTIC MESH</button>
+        <button type="button" class="mode-btn" data-mode="robotics">03 LIDAR OPTICS</button>
       </div>
     </div>
   </header>
 
   <div class="metrics" aria-label="Production Impact Metrics">
-    <div class="metric"><b>10,000+</b><span>Financial Advisors Served</span></div>
-    <div class="metric"><b>&lt;300ms</b><span>8-Language Speech Latency</span></div>
-    <div class="metric"><b>80%</b><span>CRM Turnaround Cut</span></div>
-    <div class="metric"><b>6+ Live</b><span>Deployed AI Applications</span></div>
+    <div class="metric metal"><b>10,000+</b><span>Financial Advisors Served</span></div>
+    <div class="metric metal"><b>&lt;300ms</b><span>8-Language Speech Latency</span></div>
+    <div class="metric metal"><b>80%</b><span>CRM Turnaround Cut</span></div>
+    <div class="metric metal"><b>6+ Live</b><span>Deployed AI Applications</span></div>
   </div>
 
-  <div class="pillars" aria-label="Core Engineering Capabilities">
-    <div class="pillar"><small>01 // Speech &amp; Audio</small><h3>Multilingual ASR &amp; TTS</h3><p>Faster-Whisper, Sarvam AI, Vosk &amp; Kokoro-82M ONNX with spectral denoising &amp; phoneme scoring.</p></div>
-    <div class="pillar"><small>02 // RAG &amp; Evals</small><h3>Zero-Hallucination AI</h3><p>Azure AI Foundry, ChromaDB, deterministic-first guardrails, failure taxonomies &amp; eval harnesses.</p></div>
-    <div class="pillar"><small>03 // Agents &amp; RL</small><h3>Autonomous Workflows</h3><p>Stateful LangGraph orchestration, Q-learning controllers, MCTS &amp; multi-agent swarm routing.</p></div>
-    <div class="pillar"><small>04 // Robotics &amp; CV</small><h3>Sim-to-Real &amp; Edge CV</h3><p>MuJoCo 3D physics, EIF sensor fusion, DINOv2 + Optimal Transport, and sub-50ms OpenCV.</p></div>
-  </div>
+  <!-- Interactive Skill-to-Proof Console -->
+  <section id="capabilities">
+    <div class="sec-head">
+      <div>
+        <h2>Capability &amp; Proof Console</h2>
+        <p class="lede">Select a domain to inspect exact production metrics, architecture, and live deployments without digging.</p>
+      </div>
+    </div>
+    <div class="matrix-wrap">
+      <div class="matrix-tabs" id="matrix-tabs">
+        <button type="button" class="m-tab active" data-cap="speech">
+          <small>01 // Speech &amp; Acoustic AI</small>
+          <strong>Multilingual ASR, TTS &amp; Phoneme Scoring</strong>
+          <span>8 Indian languages · &lt;300ms latency · Biofeedback</span>
+        </button>
+        <button type="button" class="m-tab" data-cap="rag">
+          <small>02 // Zero-Hallucination RAG &amp; Evals</small>
+          <strong>Enterprise Retrieval, Guardrails &amp; Harnesses</strong>
+          <span>10,000+ users · 80% turnaround cut · 0.002s evals</span>
+        </button>
+        <button type="button" class="m-tab" data-cap="agents">
+          <small>03 // Autonomous Multi-Agent &amp; RL</small>
+          <strong>LangGraph Workflows, MCTS &amp; Deep RL</strong>
+          <span>Stateful orchestration · Q-learning · Swarm routing</span>
+        </button>
+        <button type="button" class="m-tab" data-cap="vision">
+          <small>04 // Sim-to-Real Robotics &amp; Edge CV</small>
+          <strong>MuJoCo 3D, EIF Fusion, DINOv2 &amp; OpenCV</strong>
+          <span>Sub-50ms CPU CV · 3-DOF IK · Optimal Transport</span>
+        </button>
+      </div>
+      <div class="matrix-panel metal" id="matrix-panel"></div>
+    </div>
+  </section>
 
   <section id="experience">
     <div class="sec-head">
@@ -309,7 +519,7 @@ h2{font:700 clamp(28px,3.6vw,38px)/1.1 var(--h);color:var(--ink);letter-spacing:
       </div>
     </div>
     <div class="exp-grid">
-      <div class="exp-card">
+      <div class="exp-card metal">
         <div>
           <div class="exp-top">
             <h3>Nivesh AI</h3>
@@ -325,7 +535,7 @@ h2{font:700 clamp(28px,3.6vw,38px)/1.1 var(--h);color:var(--ink);letter-spacing:
         </div>
       </div>
 
-      <div class="exp-card">
+      <div class="exp-card metal">
         <div>
           <div class="exp-top">
             <h3>Manas Learning</h3>
@@ -350,8 +560,8 @@ h2{font:700 clamp(28px,3.6vw,38px)/1.1 var(--h);color:var(--ink);letter-spacing:
   <section id="work">
     <div class="sec-head">
       <div>
-        <h2>Featured Systems</h2>
-        <p class="lede">Interactive previews, deployed consoles, and open-source code.</p>
+        <h2>Signature Systems</h2>
+        <p class="lede">High-contrast architecture previews, live Render/Vercel consoles, and open-source code.</p>
       </div>
       <div class="filters" id="filters" role="tablist" aria-label="Filter projects">
         <button type="button" class="f-btn active" data-cat="all">All Systems</button>
@@ -366,7 +576,7 @@ h2{font:700 clamp(28px,3.6vw,38px)/1.1 var(--h);color:var(--ink);letter-spacing:
 
   <section id="education">
     <div class="sec-head"><h2>Education &amp; Certifications</h2></div>
-    <div class="exp-card">
+    <div class="exp-card metal">
       <div class="exp-top">
         <h3>SASTRA Deemed University — B.Tech, Robotics and Artificial Intelligence</h3>
         <span class="p-badge">2023 – 2027</span>
@@ -398,20 +608,20 @@ h2{font:700 clamp(28px,3.6vw,38px)/1.1 var(--h);color:var(--ink);letter-spacing:
   <section id="resume">
     <div class="sec-head">
       <div>
-        <h2>Tailored Resumes</h2>
-        <p class="lede">ATS-verified (93–100% score) PDF resumes tailored by engineering track.</p>
+        <h2>Tailored Resume Vault</h2>
+        <p class="lede">Download the exact ATS-verified PDF tailored to your team's engineering track.</p>
       </div>
     </div>
     <div class="rs">
-      <a href="resumes/Ananya_Sridhar_Resume_Master.pdf" download><b>Master Resume</b><small>Applied AI, speech, vision &amp; robotics</small></a>
-      <a href="resumes/Ananya_Sridhar_Resume_AI_ML_Agentic.pdf" download><b>AI/ML &amp; Agentic</b><small>LLMs, RAG, evals, LangGraph</small></a>
-      <a href="resumes/Ananya_Sridhar_Resume_Speech_AI.pdf" download><b>Speech AI</b><small>ASR, TTS, acoustic modeling</small></a>
-      <a href="resumes/Ananya_Sridhar_Resume_Robotics_CV.pdf" download><b>Robotics &amp; Vision</b><small>MuJoCo 3D, sensor fusion, edge CV</small></a>
+      <a class="metal" href="resumes/Ananya_Sridhar_Resume_Master.pdf" download><b>Master Resume</b><small>Applied AI, speech, vision &amp; robotics</small><span class="ats">ATS 93–100% · PDF</span></a>
+      <a class="metal" href="resumes/Ananya_Sridhar_Resume_AI_ML_Agentic.pdf" download><b>AI/ML &amp; Agentic</b><small>LLMs, RAG, evals, LangGraph</small><span class="ats">AGENTIC TRACK · PDF</span></a>
+      <a class="metal" href="resumes/Ananya_Sridhar_Resume_Speech_AI.pdf" download><b>Speech AI</b><small>ASR, TTS, acoustic modeling</small><span class="ats">SPEECH TRACK · PDF</span></a>
+      <a class="metal" href="resumes/Ananya_Sridhar_Resume_Robotics_CV.pdf" download><b>Robotics &amp; Vision</b><small>MuJoCo 3D, sensor fusion, edge CV</small><span class="ats">ROBOTICS TRACK · PDF</span></a>
     </div>
   </section>
 
   <footer class="contact" id="contact">
-    <h2>Let's ship something real.</h2>
+    <h2>Let's ship something unforgettable.</h2>
     <p class="lede">Immediate availability (&le;15 days notice) for AI/ML Engineer, Applied AI, Speech AI, and Full-Stack AI roles (15+ LPA).</p>
     <div class="btns">
       <a class="btn f" href="mailto:ananyasridhar108@gmail.com">ananyasridhar108@gmail.com</a>
@@ -421,6 +631,15 @@ h2{font:700 clamp(28px,3.6vw,38px)/1.1 var(--h);color:var(--ink);letter-spacing:
   </footer>
 </div>
 
+<!-- Command Palette Modal -->
+<div id="cmd-modal" class="cmd-modal" onclick="if(event.target===this)closeCmd()">
+  <div class="cmd-box">
+    <input id="cmd-input" class="cmd-input" type="text" placeholder="Type a project, skill, or resume (e.g. Speech, Nivesh, FireBot, PDF)..." autocomplete="off">
+    <div id="cmd-list" class="cmd-list"></div>
+  </div>
+</div>
+
+<!-- Lightbox -->
 <div id="lightbox" class="lightbox" onclick="closeLightbox(event)">
   <div class="lightbox-content">
     <button class="lightbox-close" onclick="closeLightbox(event)" aria-label="Close lightbox">&times;</button>
@@ -431,33 +650,42 @@ h2{font:700 clamp(28px,3.6vw,38px)/1.1 var(--h);color:var(--ink);letter-spacing:
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 <script>
+/* Cursor-tracking metallic sheen */
+document.addEventListener("pointermove",function(e){
+  var el=e.target.closest(".metal");
+  if(!el)return;
+  var r=el.getBoundingClientRect();
+  el.style.setProperty("--mx",(e.clientX-r.left)+"px");
+  el.style.setProperty("--my",(e.clientY-r.top)+"px");
+});
+
 var G="https://github.com/darayavahoush/";
 var PROJECTS=[
-  {cat:"speech",t:"Vaaksudhi",badge:"LIVE · 8 LANGUAGES",
+  {id:"vaaksudhi",cat:"speech",t:"Vaaksudhi",badge:"LIVE · 8 LANGUAGES",
    d:"Pediatric speech diagnostic platform across 8 Indian languages. Combines a LangGraph multi-agent diagnostic pipeline, phoneme-level acoustic verification, and Q-learning adaptive difficulty control.",
    g:["LangGraph","Q-Learning","FastAPI","React","PostgreSQL"],
    live:"https://vaaksudhi.manaslearning.com",code:"agenti_ai",
    img:"assets/vaaksudhi_preview.png",
    caption:"Vaaksudhi Clinical Console — 8-Language Diagnostic Submodules"},
-  {cat:"speech",t:"Vaakify",badge:"LIVE · <300MS",
+  {id:"vaakify",cat:"speech",t:"Vaakify",badge:"LIVE · <300MS",
    d:"Interactive pediatric speech practice platform with animated companions and real-time acoustic biomarker tracking (jitter, shimmer, F1/F2 formants, pitch contours) across English, Hindi, and Kannada.",
    g:["Faster-Whisper","Librosa","Praat","FastAPI","React"],
    live:"https://vaakify.manaslearning.com",code:"speech-repeater",
    img:"assets/vaakify_preview.png",
    caption:"Vaakify Biofeedback UI — Real-time Formant & Pitch Tracking"},
-  {cat:"rag",t:"Nivesh AI — Enterprise RAG & Hinglish STT",badge:"10,000+ USERS",
+  {id:"nivesh",cat:"rag",t:"Nivesh AI — Enterprise RAG & Hinglish STT",badge:"10,000+ USERS",
    d:"Production audio-to-CRM and zero-hallucination Azure AI Foundry RAG pipeline serving 10,000+ financial advisors. Combines Whisper + Sarvam AI with spectral denoising and ChromaDB, cutting turnaround by 80%.",
    g:["Azure AI Foundry","ChromaDB","Whisper","Sarvam AI","Docker"],
    code:"nivesh-portfolio-pipeline",
    img:"assets/nivesh_preview.png",
    caption:"Nivesh AI Architecture — Dual-Engine Hinglish STT & Zero-Hallucination RAG"},
-  {cat:"rag",t:"Kelvin Inbox Triage & Eval Harness",badge:"EVAL HARNESS",
+  {id:"kelvin",cat:"rag",t:"Kelvin Inbox Triage & Eval Harness",badge:"EVAL HARNESS",
    d:"Deterministic-first customer inbox triage engine with a strict deterministic-vs-LLM boundary, optional --llm pass for ambiguous threads, 7-test automated suite (0.002s), and EVAL_AND_COST.md benchmarks.",
    g:["Python","Evals","Deterministic Rules","LLM Triage","Unit Tests"],
    code:"kelvin-inbox-triage",
    img:"assets/kelvin_preview.png",
    caption:"Kelvin Inbox Triage — Deterministic-First Boundary & Eval Harness"},
-  {cat:"agents",t:"FireBot (NIRVANA)",badge:"MUJOCO 3D · RENDER",
+  {id:"firebot",cat:"agents",t:"FireBot (NIRVANA)",badge:"MUJOCO 3D · RENDER",
    d:"Autonomous firefighting robot in a physics-backed MuJoCo 3D simulator across 8-room procedural environments with volumetric fire modeling, MM-FusionRL deep RL, EIF sensor fusion, and lidar SLAM.",
    g:["MuJoCo 3D","Deep RL","EIF Sensor Fusion","FastAPI","WebSockets"],
    live:"https://firebot-api.onrender.com",
@@ -470,47 +698,105 @@ var PROJECTS=[
      {title:"Thermal HUD",src:"assets/firebot_live_ops.png",caption:"FLIR MLX90640 Thermal Imager & Telemetry HUD"},
      {title:"EIF Arch",src:"assets/firebot_architecture.png",caption:"Extended Information Filter Sensor Fusion Architecture"}
    ]},
-  {cat:"agents",t:"Aegis Disaster Response",badge:"MULTI-AGENT SWARM",
+  {id:"aegis",cat:"agents",t:"Aegis Disaster Response",badge:"MULTI-AGENT SWARM",
    d:"Multi-agent disaster response simulation coordinating autonomous drone swarms, medical rescue teams, and ground vehicles under dynamic weather and battery constraints with live WebSocket telemetry.",
    g:["Multi-Agent Swarm","A* Routing","MCTS","FastAPI","WebSockets"],
    live:"https://aegis-sim-qder.onrender.com",code:"disaster-response-game",
    img:"assets/aegis_preview.png",
    caption:"Aegis Command Console on Render — Drone Swarm & MCTS Routing"},
-  {cat:"rag",t:"NyayAI & Legal RAG",badge:"ZERO-HALLUCINATION",
+  {id:"nyayai",cat:"rag",t:"NyayAI & Legal RAG",badge:"ZERO-HALLUCINATION",
    d:"Indian legal decision intelligence assistant predicting bail outcomes and retrieving verified statutory citations across IPC and BNS using ChromaDB dense retrieval and containerized FastAPI.",
    g:["Legal LLM","ChromaDB","Dense RAG","Docker","FastAPI"],
    live:"https://nyay-guide.onrender.com",code:"nyayai",
    img:"assets/nyayai_preview.png",
    caption:"NyayAI Architecture — IPC/BNS Vector Index & Bail Outcome Modeling"},
-  {cat:"agents",t:"Robotic Manipulator Simulator",badge:"THREE.JS IK",
+  {id:"arm",cat:"agents",t:"Robotic Manipulator Simulator",badge:"THREE.JS IK",
    d:"Interactive 3D simulator for 3-DOF planar and spatial robotic arms (RRR and PPP) with damped least-squares inverse kinematics, workspace boundary visualization, and joint torque analysis.",
    g:["Kinematics","SciPy","Three.js","React","Vite"],
    live:"https://robotic-manipulator-bice.vercel.app",code:"robotic-manipulator",
    img:"assets/robotic_arm_preview.png",
    caption:"3-DOF Robotic Manipulator — Real-Time Three.js Inverse Kinematics"},
-  {cat:"vision",t:"Tripwire (Edge Vehicle Counter)",badge:"SUB-50MS CV",
+  {id:"tripwire",cat:"vision",t:"Tripwire (Edge Vehicle Counter)",badge:"SUB-50MS CV",
    d:"CPU-only edge computer vision vehicle detection and tracking from live CCTV/RTSP feeds at sub-50ms latency using Gaussian background subtraction, centroid tracking, and virtual tripwires.",
    g:["OpenCV","Centroid Tracking","WebSockets","FastAPI","Docker"],
    live:"https://tripwire-inky.vercel.app",code:"vehicle-counter",
    img:"assets/tripwire_preview.png",
    caption:"Tripwire Edge CV HUD — Sub-50ms CPU Vehicle Tracking"},
-  {cat:"vision",t:"GECO-Enhanced (DINOv2 + OT)",badge:"RESEARCH CV",
+  {id:"geco",cat:"vision",t:"GECO-Enhanced (DINOv2 + OT)",badge:"RESEARCH CV",
    d:"Unsupervised semantic correspondence establishing keypoints across object instances under extreme pose changes using dense DINOv2 ViT features and Sinkhorn-regularized Optimal Transport (POT).",
    g:["DINOv2 (ViT)","Optimal Transport","PyTorch","Sinkhorn"],
    code:"geco",
    img:"assets/geco_preview.png",
    caption:"GECO-Enhanced — DINOv2 ViT Features & Sinkhorn Optimal Transport"},
-  {cat:"speech",t:"In Their World",badge:"VERCEL LIVE",
+  {id:"intheirworld",cat:"speech",t:"In Their World",badge:"VERCEL LIVE",
    d:"Interactive simulations of neurodivergent experiences (autism, ADHD, dyslexia, and speech differences), calibrated with Indian prevalence statistics and evidence-based caregiver strategies.",
    g:["Interactive","Accessibility","Education"],
    live:"https://intheirworld.vercel.app",code:"in-their-world",
    img:"assets/intheirworld_preview.png",
    caption:"In Their World — Interactive Neurodivergent Experience Simulator"},
-  {cat:"rag",t:"Misinformation Profiler & VaakBot",badge:"EXPLAINABLE NLP",
+  {id:"misinfo",cat:"rag",t:"Misinformation Profiler & VaakBot",badge:"EXPLAINABLE NLP",
    d:"Real-time explainable NLP pipeline streaming social discourse via WebSockets (DistilBERT + BART + LIME/SHAP heatmaps), alongside VaakBot clinical RAG for verified speech pathology literature.",
    g:["DistilBERT","BART","SHAP / LIME","Dense RAG","Next.js"],
    code:"misinformation-profiler"}
 ];
+
+var CAPS={
+  speech:{
+    kicker:"CAPABILITY 01 // MULTILINGUAL SPEECH & ACOUSTIC AI",
+    title:"Sub-300ms Clinical Speech AI across 8 Indian Languages",
+    desc:"Built end-to-end ASR/TTS and acoustic biomarker pipelines that run in noisy real-world clinics and phone calls — combining Faster-Whisper, Sarvam AI, Vosk, and Kokoro-82M ONNX with Praat/Librosa pitch, jitter, shimmer, and phoneme-level scoring.",
+    stats:[["<300ms","End-to-End Streaming"],["8 Langs","Clinical Indian ASR/TTS"],["2 Engines","Whisper + Sarvam Hinglish"]],
+    chips:["Faster-Whisper","Sarvam AI","Kokoro-82M ONNX","Vosk","Praat / Librosa","Epitran"],
+    filter:"speech",
+    links:[["Open Vaaksudhi","https://vaaksudhi.manaslearning.com"],["Open Vaakify","https://vaakify.manaslearning.com"],["Speech AI Resume","resumes/Ananya_Sridhar_Resume_Speech_AI.pdf",true]]
+  },
+  rag:{
+    kicker:"CAPABILITY 02 // ZERO-HALLUCINATION RAG & EVAL HARNESSES",
+    title:"Enterprise Retrieval & Deterministic-First Guardrails",
+    desc:"Designed production RAG pipelines serving 10,000+ financial advisors at Nivesh AI and strict deterministic-vs-LLM eval harnesses (Kelvin). Every LLM output is grounded in ChromaDB/pgvector citations or gated by automated test suites.",
+    stats:[["10,000+","Live Advisors Served"],["80%","CRM Turnaround Reduction"],["0.002s","7-Test Eval Suite"]],
+    chips:["Azure AI Foundry","ChromaDB","pgvector","Eval Harnesses","Failure Taxonomies","FastAPI"],
+    filter:"rag",
+    links:[["Inspect Nivesh AI","#proj-nivesh"],["Inspect Kelvin Evals","#proj-kelvin"],["AI/ML Resume","resumes/Ananya_Sridhar_Resume_AI_ML_Agentic.pdf",true]]
+  },
+  agents:{
+    kicker:"CAPABILITY 03 // AUTONOMOUS MULTI-AGENT & RL",
+    title:"Stateful LangGraph Workflows & Deep RL Control",
+    desc:"Architected multi-agent diagnostic graphs (Vaaksudhi), Q-learning difficulty adaptation, MCTS disaster-response swarms (Aegis), and MM-FusionRL firefighting agents in procedural 3D environments (FireBot).",
+    stats:[["4 Modules","LangGraph Clinical Graph"],["MCTS + A*","Autonomous Drone Swarm"],["MM-FusionRL","MuJoCo 3D Fire Agent"]],
+    chips:["LangGraph","Q-Learning","MCTS","Deep RL","WebSockets","PostgreSQL"],
+    filter:"agents",
+    links:[["Launch FireBot","https://firebot-api.onrender.com"],["Launch Aegis","https://aegis-sim-qder.onrender.com"],["AI/ML Resume","resumes/Ananya_Sridhar_Resume_AI_ML_Agentic.pdf",true]]
+  },
+  vision:{
+    kicker:"CAPABILITY 04 // SIM-TO-REAL ROBOTICS & EDGE CV",
+    title:"MuJoCo Physics, Sensor Fusion & Sub-50ms Edge Vision",
+    desc:"Engineered Extended Information Filter (EIF) sensor fusion, RRT* SLAM planners, DINOv2 + Sinkhorn Optimal Transport semantic correspondence (GECO), 3-DOF damped least-squares IK, and CPU-only sub-50ms CCTV tracking (Tripwire).",
+    stats:[["<50ms","CPU Edge Vehicle Tracking"],["3-DOF IK","Three.js Spatial Arm"],["DINOv2 + OT","Zero-Shot Keypoints"]],
+    chips:["MuJoCo 3D","EIF Sensor Fusion","DINOv2 ViT","Optimal Transport","OpenCV","Three.js"],
+    filter:"vision",
+    links:[["Launch Tripwire","https://tripwire-inky.vercel.app"],["Launch Robotic Arm","https://robotic-manipulator-bice.vercel.app"],["Robotics Resume","resumes/Ananya_Sridhar_Resume_Robotics_CV.pdf",true]]
+  }
+};
+
+var LENS_CONFIG={
+  all:{
+    text:'Showing <strong>12 production &amp; research systems</strong> across Speech AI, RAG/Evals, and Autonomous Robotics.',
+    cta:"Download Master CV ↓",href:"resumes/Ananya_Sridhar_Resume_Master.pdf",filter:"all",mode:"speech"
+  },
+  speech:{
+    text:'Highlighted: <strong>Vaaksudhi</strong> (8-language clinical AI), <strong>Vaakify</strong> (&lt;300ms biofeedback), &amp; <strong>Nivesh Hinglish STT</strong>.',
+    cta:"Download Speech AI CV ↓",href:"resumes/Ananya_Sridhar_Resume_Speech_AI.pdf",filter:"speech",mode:"speech"
+  },
+  rag:{
+    text:'Highlighted: <strong>Nivesh AI</strong> (10,000+ users, 80% faster), <strong>Kelvin Eval Harness</strong>, &amp; <strong>NyayAI Legal RAG</strong>.',
+    cta:"Download AI/ML Agentic CV ↓",href:"resumes/Ananya_Sridhar_Resume_AI_ML_Agentic.pdf",filter:"rag",mode:"agent"
+  },
+  robotics:{
+    text:'Highlighted: <strong>FireBot MuJoCo 3D</strong>, <strong>Aegis Swarm</strong>, <strong>GECO DINOv2+OT</strong>, &amp; <strong>Tripwire Sub-50ms CV</strong>.',
+    cta:"Download Robotics &amp; CV ↓",href:"resumes/Ananya_Sridhar_Resume_Robotics_CV.pdf",filter:"agents",mode:"robotics"
+  }
+};
 
 var grid=document.getElementById("proj-grid"),lv=document.getElementById("live");
 function A(h,l,c){return '<a'+(c?' class="'+c+'"':'')+' href="'+h+'"'+(h.startsWith("http")?' target="_blank" rel="noopener"':'')+'>'+l+'</a>'}
@@ -548,7 +834,7 @@ PROJECTS.forEach(function(p,pIdx){
   }
 
   grid.insertAdjacentHTML("beforeend",
-    '<div class="p" data-cat="'+p.cat+'">'+
+    '<div class="p metal" id="proj-'+p.id+'" data-cat="'+p.cat+'">'+
       mediaHtml+
       '<div class="p-body">'+
         '<div class="p-top"><h4>'+p.t+'</h4><span class="p-badge">'+p.badge+'</span></div>'+
@@ -560,14 +846,70 @@ PROJECTS.forEach(function(p,pIdx){
   );
 });
 
-document.getElementById("filters").addEventListener("click",function(e){
-  var btn=e.target.closest(".f-btn");
+function renderCap(key){
+  var c=CAPS[key];
+  if(!c)return;
+  var panel=document.getElementById("matrix-panel");
+  panel.innerHTML=
+    '<div>'+
+      '<div class="mp-kicker">'+c.kicker+'</div>'+
+      '<h3 class="mp-title">'+c.title+'</h3>'+
+      '<p class="mp-desc">'+c.desc+'</p>'+
+      '<div class="mp-metrics">'+c.stats.map(function(s){
+        return '<div class="mp-stat"><b>'+s[0]+'</b><span>'+s[1]+'</span></div>';
+      }).join('')+'</div>'+
+      '<div class="mp-proof">'+c.chips.map(function(ch){
+        return '<span class="mp-chip">'+ch+'</span>';
+      }).join('')+'</div>'+
+    '</div>'+
+    '<div class="mp-actions">'+
+      '<button type="button" class="mp-btn" onclick="jumpToCategory(\''+c.filter+'\')">View Matching Systems ↓</button>'+
+      c.links.map(function(lk){
+        var isDl=lk[2]?' download':'';
+        var tgt=lk[1].startsWith("http")?' target="_blank" rel="noopener"':'';
+        return '<a class="mp-btn ghost" href="'+lk[1]+'"'+tgt+isDl+'>'+lk[0]+'</a>';
+      }).join('')+
+    '</div>';
+}
+renderCap("speech");
+
+document.getElementById("matrix-tabs").addEventListener("click",function(e){
+  var btn=e.target.closest(".m-tab");
   if(!btn)return;
-  var cat=btn.getAttribute("data-cat");
-  document.querySelectorAll(".f-btn").forEach(function(b){b.classList.toggle("active",b===btn)});
+  document.querySelectorAll(".m-tab").forEach(function(b){b.classList.toggle("active",b===btn)});
+  renderCap(btn.getAttribute("data-cap"));
+});
+
+function applyProjectFilter(cat){
+  document.querySelectorAll(".f-btn").forEach(function(b){b.classList.toggle("active",b.getAttribute("data-cat")===cat)});
   document.querySelectorAll("#proj-grid .p").forEach(function(card){
     card.classList.toggle("hidden",cat!=="all"&&card.getAttribute("data-cat")!==cat);
   });
+}
+
+function jumpToCategory(cat){
+  applyProjectFilter(cat);
+  document.getElementById("work").scrollIntoView({behavior:"smooth"});
+}
+
+document.getElementById("filters").addEventListener("click",function(e){
+  var btn=e.target.closest(".f-btn");
+  if(!btn)return;
+  applyProjectFilter(btn.getAttribute("data-cat"));
+});
+
+document.getElementById("lens-tabs").addEventListener("click",function(e){
+  var btn=e.target.closest(".lens-btn");
+  if(!btn)return;
+  var key=btn.getAttribute("data-lens"),cfg=LENS_CONFIG[key];
+  if(!cfg)return;
+  document.querySelectorAll(".lens-btn").forEach(function(b){b.classList.toggle("active",b===btn)});
+  document.getElementById("lens-summary").innerHTML=
+    '<span>'+cfg.text+'</span>'+
+    '<a class="lens-cta" href="'+cfg.href+'" download>'+cfg.cta+'</a>';
+  applyProjectFilter(cfg.filter);
+  var modeBtn=document.querySelector('.mode-btn[data-mode="'+cfg.mode+'"]');
+  if(modeBtn)modeBtn.click();
 });
 
 function switchGallery(pIdx,gIdx){
@@ -600,61 +942,157 @@ function closeLightbox(e){
   document.getElementById("lightbox").classList.remove("open");
   document.body.style.overflow="";
 }
-document.addEventListener("keydown",function(e){if(e.key==="Escape")closeLightbox()});
 
-/* Interactive Three.js 3D Neural-Acoustic Core */
+/* Command Palette (Cmd/Ctrl + K) */
+var CMD_ITEMS=[
+  {label:"Capability Console — Speech, RAG, Agents, Robotics",tag:"SECTION",href:"#capabilities"},
+  {label:"Production Experience — Nivesh AI & Manas Learning",tag:"SECTION",href:"#experience"},
+  {label:"Download Master Resume (PDF)",tag:"RESUME",href:"resumes/Ananya_Sridhar_Resume_Master.pdf",dl:true},
+  {label:"Download AI/ML & Agentic Resume (PDF)",tag:"RESUME",href:"resumes/Ananya_Sridhar_Resume_AI_ML_Agentic.pdf",dl:true},
+  {label:"Download Speech AI Resume (PDF)",tag:"RESUME",href:"resumes/Ananya_Sridhar_Resume_Speech_AI.pdf",dl:true},
+  {label:"Download Robotics & Vision Resume (PDF)",tag:"RESUME",href:"resumes/Ananya_Sridhar_Resume_Robotics_CV.pdf",dl:true}
+].concat(PROJECTS.map(function(p){
+  return {label:p.t+" — "+p.badge,tag:"SYSTEM",href:"#proj-"+p.id,cat:p.cat};
+}));
+
+function renderCmd(q){
+  var list=document.getElementById("cmd-list");
+  var ql=(q||"").toLowerCase().trim();
+  var items=CMD_ITEMS.filter(function(it){return !ql||it.label.toLowerCase().includes(ql)||it.tag.toLowerCase().includes(ql)});
+  list.innerHTML=items.map(function(it,idx){
+    return '<button type="button" class="cmd-item" data-idx="'+idx+'">'+it.label+'<span>'+it.tag+'</span></button>';
+  }).join('');
+  list.querySelectorAll(".cmd-item").forEach(function(btn,idx){
+    btn.onclick=function(){
+      var it=items[idx];
+      closeCmd();
+      if(it.dl){var a=document.createElement("a");a.href=it.href;a.download="";a.click();return;}
+      if(it.cat)applyProjectFilter("all");
+      var el=document.querySelector(it.href);
+      if(el)el.scrollIntoView({behavior:"smooth"});
+    };
+  });
+}
+function openCmd(){
+  var m=document.getElementById("cmd-modal"),inp=document.getElementById("cmd-input");
+  m.classList.add("open");
+  inp.value="";
+  renderCmd("");
+  setTimeout(function(){inp.focus()},20);
+}
+function closeCmd(){document.getElementById("cmd-modal").classList.remove("open")}
+document.getElementById("cmd-input").addEventListener("input",function(e){renderCmd(e.target.value)});
+document.addEventListener("keydown",function(e){
+  if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==="k"){e.preventDefault();openCmd()}
+  if(e.key==="Escape"){closeLightbox();closeCmd()}
+});
+
+/* Interactive Three.js 3D Liquid Chrome & Metallic Gyroscope Core */
 (function(){
   var canvas=document.getElementById("hero3d");
   if(!canvas||typeof THREE==="undefined")return;
   var still=matchMedia("(prefers-reduced-motion:reduce)").matches;
   var modes={
-    speech:{label:"SYS // 3D ACOUSTIC CORE",color:0x2bd4a0,ring:0xffc93c,amp:0.26,speed:1.35},
-    agent:{label:"SYS // LANGGRAPH TOPOLOGY",color:0x8b7bff,ring:0x2bd4a0,amp:0.18,speed:1.85},
-    robotics:{label:"SYS // LIDAR EIF SWARM",color:0xff6fb1,ring:0xffc93c,amp:0.34,speed:1.05}
+    speech:{label:"CORE // LIQUID CHROME ACOUSTICS",light1:0xe5c17b,light2:0x67e8f9,ring:0xe5c17b,amp:0.22,speed:1.35},
+    agent:{label:"CORE // AGENTIC CHROME MESH",light1:0xa78bfa,light2:0x67e8f9,ring:0x67e8f9,amp:0.16,speed:1.75},
+    robotics:{label:"CORE // TITANIUM LIDAR OPTICS",light1:0xf7e2b0,light2:0xf472b6,ring:0xf8fafc,amp:0.28,speed:1.05}
   };
   var cur=modes.speech;
 
   var renderer=new THREE.WebGLRenderer({canvas:canvas,antialias:true,alpha:true});
   renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
+  renderer.toneMapping=THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure=1.25;
+
   var scene=new THREE.Scene();
-  var camera=new THREE.PerspectiveCamera(45,1,0.1,100);
-  camera.position.z=4.3;
+  var camera=new THREE.PerspectiveCamera(42,1,0.1,100);
+  camera.position.z=5.15;
+
+  /* Studio Metallic Lighting & Procedural Chrome Environment Map */
+  var envCanvas=document.createElement("canvas");
+  envCanvas.width=512;envCanvas.height=256;
+  var ectx=envCanvas.getContext("2d");
+  var eg=ectx.createLinearGradient(0,0,512,256);
+  eg.addColorStop(0,"#ffffff");
+  eg.addColorStop(0.18,"#e5c17b");
+  eg.addColorStop(0.38,"#090d16");
+  eg.addColorStop(0.56,"#67e8f9");
+  eg.addColorStop(0.75,"#05060a");
+  eg.addColorStop(0.9,"#f8fafc");
+  eg.addColorStop(1,"#090d16");
+  ectx.fillStyle=eg;ectx.fillRect(0,0,512,256);
+  ectx.fillStyle="rgba(255,255,255,0.9)";
+  ectx.fillRect(40,30,140,22);
+  ectx.fillRect(300,150,150,18);
+  var envTex=new THREE.CanvasTexture(envCanvas);
+  envTex.mapping=THREE.EquirectangularReflectionMapping;
+  scene.environment=envTex;
+
+  scene.add(new THREE.AmbientLight(0xdbeafe,0.42));
+  var keyLight=new THREE.DirectionalLight(0xffffff,2.8);
+  keyLight.position.set(4,5,5);
+  scene.add(keyLight);
+
+  var rim1=new THREE.PointLight(cur.light1,4.8,16);
+  rim1.position.set(-3.2,2.2,2.8);
+  scene.add(rim1);
+
+  var rim2=new THREE.PointLight(cur.light2,4.2,16);
+  rim2.position.set(3.2,-2.2,2.6);
+  scene.add(rim2);
 
   var group=new THREE.Group();
   scene.add(group);
 
-  var icoGeo=new THREE.IcosahedronGeometry(1.22,3);
+  /* Liquid Chrome Morphing Core */
+  var icoGeo=new THREE.IcosahedronGeometry(1.04,4);
   var basePos=Float32Array.from(icoGeo.attributes.position.array);
-  var wireMat=new THREE.MeshBasicMaterial({color:cur.color,wireframe:true,transparent:true,opacity:0.45});
-  group.add(new THREE.Mesh(icoGeo,wireMat));
-  group.add(new THREE.Points(icoGeo,new THREE.PointsMaterial({color:0xf8fafc,size:0.036,transparent:true,opacity:0.9})));
+  var chromeMat=new THREE.MeshStandardMaterial({
+    color:0xdbe4f0,
+    metalness:0.96,
+    roughness:0.12,
+    envMap:envTex,
+    envMapIntensity:1.7,
+    emissive:0x090d16,
+    emissiveIntensity:0.15
+  });
+  var coreMesh=new THREE.Mesh(icoGeo,chromeMat);
+  group.add(coreMesh);
 
-  var ringMat1=new THREE.MeshBasicMaterial({color:cur.ring,transparent:true,opacity:0.55});
-  var ring1=new THREE.Mesh(new THREE.TorusGeometry(1.72,0.012,12,96),ringMat1);
+  /* Precision Wireframe Cage */
+  var cageMat=new THREE.MeshBasicMaterial({color:0xe5c17b,wireframe:true,transparent:true,opacity:0.22});
+  var cageMesh=new THREE.Mesh(new THREE.IcosahedronGeometry(1.22,2),cageMat);
+  group.add(cageMesh);
+
+  /* Brushed Gold & Platinum Gyroscope Rings */
+  var ringMat1=new THREE.MeshStandardMaterial({color:cur.ring,metalness:0.94,roughness:0.15,envMap:envTex,envMapIntensity:1.6});
+  var ring1=new THREE.Mesh(new THREE.TorusGeometry(1.58,0.022,20,120),ringMat1);
   ring1.rotation.x=Math.PI/3;
   group.add(ring1);
 
-  var ring2=new THREE.Mesh(new THREE.TorusGeometry(2.02,0.009,12,96),new THREE.MeshBasicMaterial({color:0x8b7bff,transparent:true,opacity:0.35}));
+  var ringMat2=new THREE.MeshStandardMaterial({color:0xe2e8f0,metalness:0.94,roughness:0.15,envMap:envTex,envMapIntensity:1.6});
+  var ring2=new THREE.Mesh(new THREE.TorusGeometry(1.82,0.014,16,120),ringMat2);
   ring2.rotation.y=Math.PI/4;
   group.add(ring2);
 
-  var pCount=220,pArr=new Float32Array(pCount*3);
+  /* Orbital Metallic Nodes */
+  var pCount=240,pArr=new Float32Array(pCount*3);
   for(var i=0;i<pCount;i++){
-    var r=2.1+Math.random()*1.6,th=Math.random()*Math.PI*2,ph=Math.acos(2*Math.random()-1);
+    var r=2.05+Math.random()*1.55,th=Math.random()*Math.PI*2,ph=Math.acos(2*Math.random()-1);
     pArr[i*3]=r*Math.sin(ph)*Math.cos(th);
     pArr[i*3+1]=r*Math.sin(ph)*Math.sin(th);
     pArr[i*3+2]=r*Math.cos(ph);
   }
   var starGeo=new THREE.BufferGeometry();
   starGeo.setAttribute("position",new THREE.BufferAttribute(pArr,3));
-  var stars=new THREE.Points(starGeo,new THREE.PointsMaterial({color:0x94a3b8,size:0.025,transparent:true,opacity:0.7}));
+  var stars=new THREE.Points(starGeo,new THREE.PointsMaterial({color:0xe2e8f0,size:0.028,transparent:true,opacity:0.75}));
   group.add(stars);
 
   var mx=0,my=0,tx=0,ty=0,t=0;
   canvas.addEventListener("pointermove",function(e){
     var r=canvas.getBoundingClientRect();
-    mx=((e.clientX-r.left)/r.width-0.5)*1.4;
-    my=((e.clientY-r.top)/r.height-0.5)*1.4;
+    mx=((e.clientX-r.left)/r.width-0.5)*1.5;
+    my=((e.clientY-r.top)/r.height-0.5)*1.5;
   });
   canvas.addEventListener("pointerleave",function(){mx=0;my=0});
 
@@ -663,7 +1101,8 @@ document.addEventListener("keydown",function(e){if(e.key==="Escape")closeLightbo
       var m=b.getAttribute("data-mode");
       if(!modes[m])return;
       cur=modes[m];
-      wireMat.color.setHex(cur.color);
+      rim1.color.setHex(cur.light1);
+      rim2.color.setHex(cur.light2);
       ringMat1.color.setHex(cur.ring);
       document.getElementById("hud-label").textContent=cur.label;
       document.querySelectorAll(".mode-btn").forEach(function(x){x.classList.toggle("active",x===b)});
@@ -671,7 +1110,7 @@ document.addEventListener("keydown",function(e){if(e.key==="Escape")closeLightbo
   });
 
   function resize(){
-    var w=canvas.clientWidth,h=canvas.clientHeight||390;
+    var w=canvas.clientWidth,h=canvas.clientHeight||410;
     renderer.setSize(w,h,false);
     camera.aspect=w/h;
     camera.updateProjectionMatrix();
@@ -680,22 +1119,25 @@ document.addEventListener("keydown",function(e){if(e.key==="Escape")closeLightbo
   resize();
 
   function animate(){
-    t+=0.014*cur.speed;
+    t+=0.013*cur.speed;
     tx+=(mx-tx)*0.06;
     ty+=(my-ty)*0.06;
     var pos=icoGeo.attributes.position.array;
     for(var i=0;i<pos.length;i+=3){
       var bx=basePos[i],by=basePos[i+1],bz=basePos[i+2];
-      var n=Math.sin(bx*3.1+t)*Math.cos(by*3.1-t)*Math.sin(bz*2.7+t*0.8);
+      var n=Math.sin(bx*3.2+t)*Math.cos(by*3.0-t)*Math.sin(bz*2.8+t*0.8);
       var scale=1+n*cur.amp;
       pos[i]=bx*scale;pos[i+1]=by*scale;pos[i+2]=bz*scale;
     }
     icoGeo.attributes.position.needsUpdate=true;
-    group.rotation.y=t*0.28+tx;
-    group.rotation.x=t*0.14+ty;
-    ring1.rotation.z=t*0.35;
-    ring2.rotation.z=-t*0.25;
-    stars.rotation.y=-t*0.08;
+    icoGeo.computeVertexNormals();
+    group.rotation.y=t*0.26+tx;
+    group.rotation.x=t*0.12+ty;
+    cageMesh.rotation.y=-t*0.18;
+    ring1.rotation.z=t*0.38;
+    ring1.rotation.y=t*0.2;
+    ring2.rotation.z=-t*0.28;
+    stars.rotation.y=-t*0.07;
     renderer.render(scene,camera);
     if(!still)requestAnimationFrame(animate);
   }
