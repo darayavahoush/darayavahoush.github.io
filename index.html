@@ -166,8 +166,11 @@ h1 em{
   padding:7px 12px;border-radius:99px;cursor:pointer;
   transition:all .2s ease;
 }
-.mode-btn.active,.mode-btn:hover{
-  color:#07070b;background:var(--mint);border-color:var(--mint);
+.mode-btn.active{
+  color:#07070b !important;background:var(--mint);border-color:var(--mint);font-weight:700;
+}
+.mode-btn:hover:not(.active){
+  color:var(--ink);background:rgba(255,255,255,0.10);border-color:var(--mint);
 }
 
 /* Telemetry Metrics Strip */
