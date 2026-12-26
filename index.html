@@ -260,6 +260,39 @@ h2{font:700 clamp(28px,3.5vw,38px)/1.1 var(--h);color:var(--ink);letter-spacing:
   background:rgba(103,232,249,0.08);border:1px solid rgba(103,232,249,0.28);color:var(--cyan);
 }
 .mp-actions{display:flex;gap:10px;flex-wrap:wrap;padding-top:14px;border-top:1px solid var(--line)}
+.explainer-toggle{
+  display:inline-flex;gap:4px;padding:4px;border-radius:99px;
+  background:#090b12;border:1px solid var(--line-bright);
+}
+.exp-mode-btn{
+  border:none;background:transparent;color:var(--mut);cursor:pointer;
+  font:700 11.5px var(--m);padding:6px 12px;border-radius:99px;transition:all .18s;
+}
+.exp-mode-btn.active{
+  background:linear-gradient(135deg,var(--gold-hi),var(--gold));color:#05060a;
+}
+.sandbox-box{
+  margin:0 0 14px;padding:12px 14px;border-radius:12px;
+  background:linear-gradient(160deg,#080b12,#04060a);border:1px solid rgba(229,193,123,0.28);
+}
+.sandbox-head{
+  display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;
+  font:700 11px var(--m);color:var(--cyan);letter-spacing:.05em;margin-bottom:8px;
+}
+#sandbox-canvas{
+  display:block;width:100%;height:118px;border-radius:8px;
+  background:#030408;border:1px solid rgba(255,255,255,0.08);
+}
+.sandbox-ctrl{
+  display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:8px;
+  font:600 11.5px var(--m);color:var(--body);
+}
+.sandbox-ctrl input[type=range]{accent-color:var(--gold);flex:1;min-width:120px}
+.rag-q-btn{
+  border:1px solid var(--line-bright);background:rgba(255,255,255,0.05);color:var(--ink);
+  font:600 11.5px var(--m);padding:5px 10px;border-radius:8px;cursor:pointer;
+}
+.rag-q-btn.active,.rag-q-btn:hover{border-color:var(--gold);color:var(--gold-hi);background:rgba(229,193,123,0.12)}
 .trace-box{
   margin:0 0 16px;padding:12px 14px;border-radius:12px;
   background:#05070c;border:1px solid rgba(103,232,249,0.22);
@@ -491,7 +524,11 @@ h2{font:700 clamp(28px,3.5vw,38px)/1.1 var(--h);color:var(--ink);letter-spacing:
     <div class="sec-head">
       <div>
         <h2>Capability &amp; Proof Console</h2>
-        <p class="lede">Select a domain to inspect exact production metrics, architecture, and live deployments without digging.</p>
+        <p class="lede">Switch between plain-English Founder Mode and Deep Architect Specs, and test live interactive sandboxes.</p>
+      </div>
+      <div class="explainer-toggle" id="explainer-toggle" role="tablist" aria-label="Explanation Depth">
+        <button type="button" class="exp-mode-btn active" data-depth="simple">✦ SIMPLE / FOUNDER</button>
+        <button type="button" class="exp-mode-btn" data-depth="deep">⚙ ARCHITECT / DEEP SPEC</button>
       </div>
     </div>
     <div class="matrix-wrap">
@@ -750,11 +787,13 @@ var PROJECTS=[
    code:"misinformation-profiler"}
 ];
 
+var curDepth="simple",curCap="speech",sandboxRaf=null;
 var CAPS={
   speech:{
     kicker:"CAPABILITY 01 // MULTILINGUAL SPEECH & ACOUSTIC AI",
     title:"Sub-300ms Clinical Speech AI across 8 Indian Languages",
-    desc:"Built end-to-end ASR/TTS and acoustic biomarker pipelines that run in noisy real-world clinics and phone calls — combining Faster-Whisper, Sarvam AI, Vosk, and Kokoro-82M ONNX with Praat/Librosa pitch, jitter, shimmer, and phoneme-level scoring.",
+    simpleDesc:"Plain English: My voice AI listens to real-world speech — even in noisy clinics or phone calls — strips out background noise, understands 8 Indian languages, and replies in under 0.3 seconds.",
+    desc:"Architect Spec: End-to-end ASR/TTS and acoustic biomarker pipeline combining Faster-Whisper, Sarvam AI, Vosk, and Kokoro-82M ONNX with Praat/Librosa pitch, jitter, shimmer, and phoneme-level scoring.",
     stats:[["<300ms","End-to-End Streaming"],["8 Langs","Clinical Indian ASR/TTS"],["2 Engines","Whisper + Sarvam Hinglish"]],
     chips:["Faster-Whisper","Sarvam AI","Kokoro-82M ONNX","Vosk","Praat / Librosa","Epitran"],
     trace:[
@@ -769,7 +808,8 @@ var CAPS={
   rag:{
     kicker:"CAPABILITY 02 // ZERO-HALLUCINATION RAG & EVAL HARNESSES",
     title:"Enterprise Retrieval & Deterministic-First Guardrails",
-    desc:"Designed production RAG pipelines serving 10,000+ financial advisors at Nivesh AI and strict deterministic-vs-LLM eval harnesses (Kelvin). Every LLM output is grounded in ChromaDB/pgvector citations or gated by automated test suites.",
+    simpleDesc:"Plain English: Instead of letting an AI guess or make up answers, my system checks verified company documents first — if the proof isn't there, it refuses to hallucinate. Cuts manual CRM work by 80%.",
+    desc:"Architect Spec: Production Azure AI Foundry + ChromaDB dense RAG serving 10,000+ financial advisors, paired with Kelvin's deterministic-vs-LLM boundary and 0.002s automated eval harnesses.",
     stats:[["10,000+","Live Advisors Served"],["80%","CRM Turnaround Reduction"],["0.002s","7-Test Eval Suite"]],
     chips:["Azure AI Foundry","ChromaDB","pgvector","Eval Harnesses","Failure Taxonomies","FastAPI"],
     trace:[
@@ -784,7 +824,8 @@ var CAPS={
   agents:{
     kicker:"CAPABILITY 03 // AUTONOMOUS MULTI-AGENT & RL",
     title:"Stateful LangGraph Workflows & Deep RL Control",
-    desc:"Architected multi-agent diagnostic graphs (Vaaksudhi), Q-learning difficulty adaptation, MCTS disaster-response swarms (Aegis), and MM-FusionRL firefighting agents in procedural 3D environments (FireBot).",
+    simpleDesc:"Plain English: I build teams of specialized AI agents that hand off tasks to each other, learn from feedback (Q-learning), and adapt difficulty or rescue routes in real time.",
+    desc:"Architect Spec: Stateful LangGraph multi-agent diagnostic graphs (Vaaksudhi), Q-learning difficulty adaptation, MCTS disaster-response swarms (Aegis), and MM-FusionRL firefighting agents (FireBot).",
     stats:[["4 Modules","LangGraph Clinical Graph"],["MCTS + A*","Autonomous Drone Swarm"],["MM-FusionRL","MuJoCo 3D Fire Agent"]],
     chips:["LangGraph","Q-Learning","MCTS","Deep RL","WebSockets","PostgreSQL"],
     trace:[
@@ -799,7 +840,8 @@ var CAPS={
   vision:{
     kicker:"CAPABILITY 04 // SIM-TO-REAL ROBOTICS & EDGE CV",
     title:"MuJoCo Physics, Sensor Fusion & Sub-50ms Edge Vision",
-    desc:"Engineered Extended Information Filter (EIF) sensor fusion, RRT* SLAM planners, DINOv2 + Sinkhorn Optimal Transport semantic correspondence (GECO), 3-DOF damped least-squares IK, and CPU-only sub-50ms CCTV tracking (Tripwire).",
+    simpleDesc:"Plain English: I teach robots and cameras to see, map rooms, and navigate safely in 3D physics simulators — and track live traffic on standard CPUs in under 50 milliseconds.",
+    desc:"Architect Spec: Extended Information Filter (EIF) sensor fusion, RRT* SLAM planners, DINOv2 + Sinkhorn Optimal Transport semantic correspondence (GECO), 3-DOF damped least-squares IK, and CPU-only OpenCV.",
     stats:[["<50ms","CPU Edge Vehicle Tracking"],["3-DOF IK","Three.js Spatial Arm"],["DINOv2 + OT","Zero-Shot Keypoints"]],
     chips:["MuJoCo 3D","EIF Sensor Fusion","DINOv2 ViT","Optimal Transport","OpenCV","Three.js"],
     trace:[
@@ -881,17 +923,40 @@ PROJECTS.forEach(function(p,pIdx){
 });
 
 function renderCap(key){
+  curCap=key;
   var c=CAPS[key];
   if(!c)return;
+  if(sandboxRaf){cancelAnimationFrame(sandboxRaf);sandboxRaf=null}
   var panel=document.getElementById("matrix-panel");
+  var descText=(curDepth==="simple")?c.simpleDesc:c.desc;
+  var sandboxCtrl='';
+  var sandboxTitle='';
+  if(key==="speech"){
+    sandboxTitle="INTERACTIVE SANDBOX // DRAG NOISE LEVEL TO SEE SPECTRAL DENOISING";
+    sandboxCtrl='<label for="noise-rng">Clinic Noise:</label><input id="noise-rng" type="range" min="0" max="100" value="65"><span id="snr-readout">SNR +18 dB · CLEAN ISOLATED</span>';
+  } else if(key==="rag"){
+    sandboxTitle="INTERACTIVE SANDBOX // TEST THE ZERO-HALLUCINATION GATE";
+    sandboxCtrl='<button type="button" class="rag-q-btn active" data-rag="valid">Query: Call #402 Action Items</button><button type="button" class="rag-q-btn" data-rag="trap">Query: Unverified 2027 Tax Rule</button><span id="rag-status" style="color:#34d399">cos=0.91 · CITED</span>';
+  } else if(key==="agents"){
+    sandboxTitle="INTERACTIVE SANDBOX // LIVE LANGGRAPH + Q-LEARNING STATE FLOW";
+    sandboxCtrl='<span>Active Packet: Router → Acoustic Eval → Q-Policy Difficulty Adaptation → Client UI</span>';
+  } else {
+    sandboxTitle="INTERACTIVE SANDBOX // MOVE CURSOR TO SWEEP LIDAR & LOCK THERMAL TARGET";
+    sandboxCtrl='<span id="lidar-readout">Move cursor inside radar to steer RRT* target lock</span>';
+  }
   panel.innerHTML=
     '<div>'+
       '<div class="mp-kicker">'+c.kicker+'</div>'+
       '<h3 class="mp-title">'+c.title+'</h3>'+
-      '<p class="mp-desc">'+c.desc+'</p>'+
+      '<p class="mp-desc">'+descText+'</p>'+
       '<div class="mp-metrics">'+c.stats.map(function(s){
         return '<div class="mp-stat"><b>'+s[0]+'</b><span>'+s[1]+'</span></div>';
       }).join('')+'</div>'+
+      '<div class="sandbox-box">'+
+        '<div class="sandbox-head"><span>'+sandboxTitle+'</span></div>'+
+        '<canvas id="sandbox-canvas"></canvas>'+
+        '<div class="sandbox-ctrl">'+sandboxCtrl+'</div>'+
+      '</div>'+
       '<div class="mp-proof">'+c.chips.map(function(ch){
         return '<span class="mp-chip">'+ch+'</span>';
       }).join('')+'</div>'+
@@ -911,7 +976,109 @@ function renderCap(key){
       }).join('')+
     '</div>';
   replayTrace(key);
+  initSandbox(key);
 }
+
+function initSandbox(key){
+  var cv=document.getElementById("sandbox-canvas");
+  if(!cv)return;
+  var ctx=cv.getContext("2d");
+  var W=cv.width=cv.clientWidth||520,H=cv.height=118;
+  var tick=0,noiseVal=65,ragMode="valid",lx=W*0.72,ly=H*0.45;
+  var rng=document.getElementById("noise-rng");
+  if(rng){
+    rng.addEventListener("input",function(){
+      noiseVal=Number(rng.value);
+      var out=document.getElementById("snr-readout");
+      if(out)out.textContent="Noise "+noiseVal+"% · Denoised SNR +"+Math.max(8,Math.round(28-noiseVal*0.14))+" dB";
+    });
+  }
+  document.querySelectorAll(".rag-q-btn").forEach(function(b){
+    b.addEventListener("click",function(){
+      ragMode=b.getAttribute("data-rag");
+      document.querySelectorAll(".rag-q-btn").forEach(function(x){x.classList.toggle("active",x===b)});
+      var st=document.getElementById("rag-status");
+      if(st){
+        if(ragMode==="valid"){st.textContent="cos=0.91 · VERIFIED CITATION";st.style.color="#34d399"}
+        else{st.textContent="cos=0.29 < 0.70 · HALLUCINATION BLOCKED";st.style.color="#f87171"}
+      }
+    });
+  });
+  if(key==="vision"){
+    cv.addEventListener("pointermove",function(e){
+      var r=cv.getBoundingClientRect();
+      lx=(e.clientX-r.left)*(W/r.width);
+      ly=(e.clientY-r.top)*(H/r.height);
+      var ro=document.getElementById("lidar-readout");
+      if(ro)ro.textContent="Target Lock ("+Math.round(lx)+", "+Math.round(ly)+") · RRT* Path Active";
+    });
+  }
+  function draw(){
+    tick+=0.06;
+    ctx.clearRect(0,0,W,H);
+    if(key==="speech"){
+      ctx.strokeStyle="rgba(248,113,113,0.45)";ctx.lineWidth=1.2;ctx.beginPath();
+      for(var x=0;x<W;x+=4){
+        var ny=H/2+Math.sin(x*0.05+tick)*16+(Math.sin(x*0.4+tick*4)*(noiseVal*0.32));
+        x===0?ctx.moveTo(x,ny):ctx.lineTo(x,ny);
+      }
+      ctx.stroke();
+      ctx.strokeStyle="#e5c17b";ctx.lineWidth=2.4;ctx.beginPath();
+      for(var x=0;x<W;x+=3){
+        var sy=H/2+Math.sin(x*0.045+tick)*26*Math.sin(x*0.012);
+        x===0?ctx.moveTo(x,sy):ctx.lineTo(x,sy);
+      }
+      ctx.stroke();
+      ctx.fillStyle="#67e8f9";ctx.font="600 11px JetBrains Mono";
+      ctx.fillText("RED: RAW CLINIC AUDIO   |   GOLD: DENOISED SPEECH ENVELOPE",12,18);
+    } else if(key==="rag"){
+      var score=ragMode==="valid"?0.91:0.29;
+      var barW=(W-40)*score;
+      ctx.fillStyle="rgba(255,255,255,0.08)";ctx.fillRect(20,44,W-40,22);
+      ctx.fillStyle=ragMode==="valid"?"#34d399":"#f87171";ctx.fillRect(20,44,barW,22);
+      ctx.strokeStyle="#e5c17b";ctx.lineWidth=2;
+      var threshX=20+(W-40)*0.70;
+      ctx.beginPath();ctx.moveTo(threshX,34);ctx.lineTo(threshX,76);ctx.stroke();
+      ctx.fillStyle="#f8fafc";ctx.font="600 11px JetBrains Mono";
+      ctx.fillText(ragMode==="valid"?"CHROMA SCORE 0.91 >= 0.70 -> GROUNDED CRM OUTPUT":"CHROMA SCORE 0.29 < 0.70 -> REFUSED TO HALLUCINATE",20,26);
+      ctx.fillStyle="#e5c17b";ctx.fillText("THRESHOLD 0.70",threshX-42,96);
+    } else if(key==="agents"){
+      var nodes=[{x:W*0.14,y:H/2,t:"ROUTER"},{x:W*0.38,y:H/2,t:"DIAGNOSE"},{x:W*0.62,y:H/2,t:"Q-POLICY"},{x:W*0.86,y:H/2,t:"OUTPUT"}];
+      ctx.strokeStyle="rgba(103,232,249,0.45)";ctx.lineWidth=2;
+      ctx.beginPath();ctx.moveTo(nodes[0].x,H/2);ctx.lineTo(nodes[3].x,H/2);ctx.stroke();
+      var px=nodes[0].x+((tick*35)%(nodes[3].x-nodes[0].x));
+      ctx.fillStyle="#e5c17b";ctx.beginPath();ctx.arc(px,H/2,5,0,Math.PI*2);ctx.fill();
+      nodes.forEach(function(n){
+        ctx.fillStyle="#121723";ctx.strokeStyle="#e5c17b";ctx.lineWidth=1.5;
+        ctx.beginPath();ctx.arc(n.x,n.y,22,0,Math.PI*2);ctx.fill();ctx.stroke();
+        ctx.fillStyle="#f8fafc";ctx.font="700 9.5px JetBrains Mono";ctx.textAlign="center";
+        ctx.fillText(n.t,n.x,n.y+3);
+      });
+      ctx.textAlign="left";
+    } else {
+      var rx=48,ry=H/2;
+      var ang=Math.atan2(ly-ry,lx-rx);
+      ctx.fillStyle="rgba(103,232,249,0.16)";
+      ctx.beginPath();ctx.moveTo(rx,ry);ctx.arc(rx,ry,160,ang-0.38,ang+0.38);ctx.closePath();ctx.fill();
+      ctx.strokeStyle="#e5c17b";ctx.setLineDash([4,4]);ctx.lineWidth=1.8;
+      ctx.beginPath();ctx.moveTo(rx,ry);ctx.quadraticCurveTo((rx+lx)/2,ry-28,lx,ly);ctx.stroke();ctx.setLineDash([]);
+      ctx.fillStyle="#67e8f9";ctx.beginPath();ctx.arc(rx,ry,7,0,Math.PI*2);ctx.fill();
+      ctx.fillStyle="#f97316";ctx.beginPath();ctx.arc(lx,ly,8+Math.sin(tick*2)*2,0,Math.PI*2);ctx.fill();
+      ctx.fillStyle="#f8fafc";ctx.font="600 10.5px JetBrains Mono";
+      ctx.fillText("FIREBOT LIDAR + RRT* PATH",14,18);
+    }
+    sandboxRaf=requestAnimationFrame(draw);
+  }
+  draw();
+}
+
+document.getElementById("explainer-toggle").addEventListener("click",function(e){
+  var btn=e.target.closest(".exp-mode-btn");
+  if(!btn)return;
+  curDepth=btn.getAttribute("data-depth");
+  document.querySelectorAll(".exp-mode-btn").forEach(function(b){b.classList.toggle("active",b===btn)});
+  renderCap(curCap);
+});
 function replayTrace(key){
   var c=CAPS[key];if(!c)return;
   c.trace.forEach(function(_,idx){
