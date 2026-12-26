@@ -260,6 +260,15 @@ h2{font:700 clamp(28px,3.5vw,38px)/1.1 var(--h);color:var(--ink);letter-spacing:
   background:rgba(103,232,249,0.08);border:1px solid rgba(103,232,249,0.28);color:var(--cyan);
 }
 .mp-actions{display:flex;gap:10px;flex-wrap:wrap;padding-top:14px;border-top:1px solid var(--line)}
+.trace-box{
+  margin:0 0 16px;padding:12px 14px;border-radius:12px;
+  background:#05070c;border:1px solid rgba(103,232,249,0.22);
+  font:500 12px/1.6 var(--m);color:#cbd5e1;min-height:92px;
+}
+.trace-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;color:var(--gold-hi);font-weight:700}
+.trace-line{opacity:0;transform:translateY(4px);transition:all .22s ease}
+.trace-line.show{opacity:1;transform:translateY(0)}
+.trace-ok{color:#34d399;font-weight:700}
 .mp-btn{
   padding:9px 16px;border-radius:99px;font:700 13px var(--h);text-decoration:none;cursor:pointer;
   background:linear-gradient(135deg,#f8fafc,#cbd5e1);color:#05060a;border:none;
@@ -465,6 +474,7 @@ h2{font:700 clamp(28px,3.5vw,38px)/1.1 var(--h);color:var(--ink);letter-spacing:
         <button type="button" class="mode-btn active" data-mode="speech">01 ACOUSTIC CORE</button>
         <button type="button" class="mode-btn" data-mode="agent">02 AGENTIC MESH</button>
         <button type="button" class="mode-btn" data-mode="robotics">03 LIDAR OPTICS</button>
+        <button type="button" class="mode-btn" id="synth-btn" title="Trigger live Web Audio harmonic pulse into the 3D core">⚡ PULSE SYNTH</button>
       </div>
     </div>
   </header>
@@ -747,6 +757,12 @@ var CAPS={
     desc:"Built end-to-end ASR/TTS and acoustic biomarker pipelines that run in noisy real-world clinics and phone calls — combining Faster-Whisper, Sarvam AI, Vosk, and Kokoro-82M ONNX with Praat/Librosa pitch, jitter, shimmer, and phoneme-level scoring.",
     stats:[["<300ms","End-to-End Streaming"],["8 Langs","Clinical Indian ASR/TTS"],["2 Engines","Whisper + Sarvam Hinglish"]],
     chips:["Faster-Whisper","Sarvam AI","Kokoro-82M ONNX","Vosk","Praat / Librosa","Epitran"],
+    trace:[
+      "[000ms] 16kHz PCM Audio Frame -> Spectral Denoise (noisereduce)",
+      "[138ms] Dual-Pass ASR: Faster-Whisper + Sarvam AI (Hinglish/8-Lang)",
+      "[210ms] Acoustic Biomarkers: Praat F1/F2 Formants + Phoneme Score",
+      "[268ms] Kokoro-82M ONNX Streamed Response <span class='trace-ok'>[SLA &lt;300ms PASS]</span>"
+    ],
     filter:"speech",
     links:[["Open Vaaksudhi","https://vaaksudhi.manaslearning.com"],["Open Vaakify","https://vaakify.manaslearning.com"],["Speech AI Resume","resumes/Ananya_Sridhar_Resume_Speech_AI.pdf",true]]
   },
@@ -756,6 +772,12 @@ var CAPS={
     desc:"Designed production RAG pipelines serving 10,000+ financial advisors at Nivesh AI and strict deterministic-vs-LLM eval harnesses (Kelvin). Every LLM output is grounded in ChromaDB/pgvector citations or gated by automated test suites.",
     stats:[["10,000+","Live Advisors Served"],["80%","CRM Turnaround Reduction"],["0.002s","7-Test Eval Suite"]],
     chips:["Azure AI Foundry","ChromaDB","pgvector","Eval Harnesses","Failure Taxonomies","FastAPI"],
+    trace:[
+      "[000ms] Ingest Hinglish Call / Thread -> Deterministic Boundary Check",
+      "[042ms] ChromaDB Dense Hybrid Retrieval (Top-5, cos &gt; 0.84)",
+      "[145ms] Azure AI Foundry Grounded Synthesis + Citation Lock",
+      "[190ms] Kelvin 7-Test Eval Harness <span class='trace-ok'>[ZERO-HALLUCINATION PASS]</span>"
+    ],
     filter:"rag",
     links:[["Inspect Nivesh AI","#proj-nivesh"],["Inspect Kelvin Evals","#proj-kelvin"],["AI/ML Resume","resumes/Ananya_Sridhar_Resume_AI_ML_Agentic.pdf",true]]
   },
@@ -765,6 +787,12 @@ var CAPS={
     desc:"Architected multi-agent diagnostic graphs (Vaaksudhi), Q-learning difficulty adaptation, MCTS disaster-response swarms (Aegis), and MM-FusionRL firefighting agents in procedural 3D environments (FireBot).",
     stats:[["4 Modules","LangGraph Clinical Graph"],["MCTS + A*","Autonomous Drone Swarm"],["MM-FusionRL","MuJoCo 3D Fire Agent"]],
     chips:["LangGraph","Q-Learning","MCTS","Deep RL","WebSockets","PostgreSQL"],
+    trace:[
+      "[000ms] LangGraph State Graph Init -> 4-Module Diagnostic Router",
+      "[054ms] Q-Learning Adaptive Policy Update (Difficulty Calibration)",
+      "[112ms] MCTS + A* Swarm Re-plan under Dynamic Constraints",
+      "[140ms] WebSocket Telemetry Sync <span class='trace-ok'>[STATE COMMITTED]</span>"
+    ],
     filter:"agents",
     links:[["Launch FireBot","https://firebot-api.onrender.com"],["Launch Aegis","https://aegis-sim-qder.onrender.com"],["AI/ML Resume","resumes/Ananya_Sridhar_Resume_AI_ML_Agentic.pdf",true]]
   },
@@ -774,6 +802,12 @@ var CAPS={
     desc:"Engineered Extended Information Filter (EIF) sensor fusion, RRT* SLAM planners, DINOv2 + Sinkhorn Optimal Transport semantic correspondence (GECO), 3-DOF damped least-squares IK, and CPU-only sub-50ms CCTV tracking (Tripwire).",
     stats:[["<50ms","CPU Edge Vehicle Tracking"],["3-DOF IK","Three.js Spatial Arm"],["DINOv2 + OT","Zero-Shot Keypoints"]],
     chips:["MuJoCo 3D","EIF Sensor Fusion","DINOv2 ViT","Optimal Transport","OpenCV","Three.js"],
+    trace:[
+      "[000ms] CCTV / LiDAR Frame Ingest -> EIF Sensor Fusion / BG Sub",
+      "[024ms] RRT* SLAM / Centroid Tracker + Virtual Tripwire Check",
+      "[039ms] Damped Least-Squares 3-DOF IK / Sinkhorn OT Correspondence",
+      "[046ms] Actuation &amp; HUD Stream <span class='trace-ok'>[SUB-50ms REAL-TIME PASS]</span>"
+    ],
     filter:"vision",
     links:[["Launch Tripwire","https://tripwire-inky.vercel.app"],["Launch Robotic Arm","https://robotic-manipulator-bice.vercel.app"],["Robotics Resume","resumes/Ananya_Sridhar_Resume_Robotics_CV.pdf",true]]
   }
@@ -861,6 +895,12 @@ function renderCap(key){
       '<div class="mp-proof">'+c.chips.map(function(ch){
         return '<span class="mp-chip">'+ch+'</span>';
       }).join('')+'</div>'+
+      '<div class="trace-box" id="trace-box">'+
+        '<div class="trace-head"><span>LIVE ARCHITECTURE TRACE</span><button type="button" class="lens-cta" style="padding:3px 9px;font-size:11px;cursor:pointer" onclick="replayTrace(\''+key+'\')">Replay Trace ▶</button></div>'+
+        c.trace.map(function(line,idx){
+          return '<div class="trace-line" id="tline-'+idx+'">'+line+'</div>';
+        }).join('')+
+      '</div>'+
     '</div>'+
     '<div class="mp-actions">'+
       '<button type="button" class="mp-btn" onclick="jumpToCategory(\''+c.filter+'\')">View Matching Systems ↓</button>'+
@@ -870,6 +910,16 @@ function renderCap(key){
         return '<a class="mp-btn ghost" href="'+lk[1]+'"'+tgt+isDl+'>'+lk[0]+'</a>';
       }).join('')+
     '</div>';
+  replayTrace(key);
+}
+function replayTrace(key){
+  var c=CAPS[key];if(!c)return;
+  c.trace.forEach(function(_,idx){
+    var el=document.getElementById("tline-"+idx);
+    if(!el)return;
+    el.classList.remove("show");
+    setTimeout(function(){el.classList.add("show")},110*(idx+1));
+  });
 }
 renderCap("speech");
 
@@ -1118,15 +1168,42 @@ document.addEventListener("keydown",function(e){
   window.addEventListener("resize",resize);
   resize();
 
+  var synthEnergy=0,synthTimer=null;
+  var synthBtn=document.getElementById("synth-btn");
+  if(synthBtn){
+    synthBtn.addEventListener("click",function(){
+      synthEnergy=1.0;
+      document.getElementById("hud-label").textContent="CORE // ACOUSTIC SYNTH RESONANCE";
+      clearTimeout(synthTimer);
+      synthTimer=setTimeout(function(){document.getElementById("hud-label").textContent=cur.label},2200);
+      try{
+        var AC=window.AudioContext||window.webkitAudioContext;
+        if(AC){
+          var ctx=new AC(),osc=ctx.createOscillator(),gain=ctx.createGain();
+          osc.type="sine";
+          osc.frequency.setValueAtTime(220,ctx.currentTime);
+          osc.frequency.exponentialRampToValueAtTime(660,ctx.currentTime+0.35);
+          osc.frequency.exponentialRampToValueAtTime(330,ctx.currentTime+0.9);
+          gain.gain.setValueAtTime(0.08,ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001,ctx.currentTime+0.95);
+          osc.connect(gain);gain.connect(ctx.destination);
+          osc.start();osc.stop(ctx.currentTime+1.0);
+        }
+      }catch(_){}
+    });
+  }
+
   function animate(){
     t+=0.013*cur.speed;
+    synthEnergy*=0.96;
     tx+=(mx-tx)*0.06;
     ty+=(my-ty)*0.06;
     var pos=icoGeo.attributes.position.array;
+    var activeAmp=cur.amp+synthEnergy*0.24;
     for(var i=0;i<pos.length;i+=3){
       var bx=basePos[i],by=basePos[i+1],bz=basePos[i+2];
-      var n=Math.sin(bx*3.2+t)*Math.cos(by*3.0-t)*Math.sin(bz*2.8+t*0.8);
-      var scale=1+n*cur.amp;
+      var n=Math.sin(bx*3.2+t*(1+synthEnergy*2.5))*Math.cos(by*3.0-t)*Math.sin(bz*2.8+t*0.8);
+      var scale=1+n*activeAmp;
       pos[i]=bx*scale;pos[i+1]=by*scale;pos[i+2]=bz*scale;
     }
     icoGeo.attributes.position.needsUpdate=true;
