@@ -114,7 +114,7 @@ a{color:inherit}
   position:relative;aspect-ratio:16/9;background:#020305;border:1px solid var(--seam);
   margin-bottom:12px;cursor:zoom-in;overflow:hidden;z-index:2;
 }
-.ins-media img,.ins-media canvas{width:100%;height:100%;object-fit:cover;object-position:top center;display:block}
+.ins-media img,.ins-media video,.ins-media canvas{width:100%;height:100%;object-fit:cover;object-position:top center;display:block}
 #reel-canvas{display:none;cursor:default}
 .reel-audio{
   position:absolute;bottom:8px;right:8px;z-index:4;display:none;
@@ -202,8 +202,8 @@ a{color:inherit}
 /* Visual Tiles */
 .tile-img{position:relative;height:100%;min-height:260px;cursor:zoom-in}
 .c8 .tile-img,.c12 .tile-img{min-height:360px}
-.tile-img img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block;transition:transform .35s ease}
-.cell:hover .tile-img img{transform:scale(1.02)}
+.tile-img img,.tile-img video{width:100%;height:100%;object-fit:cover;object-position:top center;display:block;transition:transform .35s ease}
+.cell:hover .tile-img img,.cell:hover .tile-img video{transform:scale(1.02)}
 .scrim{position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,5,8,0.06) 25%,rgba(4,5,8,0.92) 96%);pointer-events:none}
 .tile-meta{
   position:absolute;bottom:0;left:0;right:0;padding:16px;z-index:2;
@@ -287,7 +287,7 @@ a{color:inherit}
       <span class="ins-status t-11"><span class="ins-dot" id="ins-dot"></span><span id="ins-state">LIVE</span></span>
     </div>
     <div class="ins-media" id="ins-media">
-      <img id="ins-img" src="assets/firebot_render_console.png" alt="System Preview">
+      <video id="ins-video" autoplay loop muted playsinline poster="assets/firebot_render_console.png" src="assets/videos/firebot.mp4"></video>
       <canvas id="reel-canvas"></canvas>
       <button type="button" class="reel-audio" id="reel-audio-btn" onclick="toggleReelAudio(event)">🔊 AUDIO OFF</button>
     </div>
@@ -470,7 +470,10 @@ function selectSystem(idx){
   document.getElementById("ins-state").textContent=s.status;
   var dot=document.getElementById("ins-dot");
   dot.className="ins-dot"+(s.status==="RECORDED TRACE"?" rec":s.status==="CODE ONLY"?" code":"");
-  document.getElementById("ins-img").src=imgSrc;
+  var vid=document.getElementById("ins-video");
+  vid.poster=imgSrc;
+  vid.src="assets/videos/"+s.id+".mp4";
+  vid.play().catch(function(){});
   document.getElementById("ins-media").onclick=function(){if(insMode==="inspect")openLightbox(imgSrc,s.t+" — "+s.status)};
   document.getElementById("ins-title").textContent=s.t;
   document.getElementById("ins-line").textContent=s.d;
@@ -490,7 +493,7 @@ function setMode(m){
   insMode=m;
   document.getElementById("tab-inspect").classList.toggle("active",m==="inspect");
   document.getElementById("tab-reel").classList.toggle("active",m==="reel");
-  document.getElementById("ins-img").style.display=(m==="inspect")?"block":"none";
+  document.getElementById("ins-video").style.display=(m==="inspect")?"block":"none";
   document.getElementById("reel-canvas").style.display=(m==="reel")?"block":"none";
   document.getElementById("reel-audio-btn").style.display=(m==="reel")?"block":"none";
   if(m==="reel")startGenreReel();
@@ -604,7 +607,9 @@ SYSTEMS.forEach(function(s,idx){
   bento.insertAdjacentHTML("beforeend",
     '<div class="cell '+s.span+'" id="tile-'+s.id+'">'+
       '<div class="tile-img" onclick="openLightbox(\''+imgSrc+'\',\''+s.t+'\')">'+
-        tabs+'<img id="timg-'+idx+'" src="'+imgSrc+'" alt="'+s.t+'"><div class="scrim"></div>'+
+        tabs+
+        '<video id="tvid-'+idx+'" autoplay loop muted playsinline preload="metadata" poster="'+imgSrc+'" src="assets/videos/'+s.id+'.mp4"></video>'+
+        '<img id="timg-'+idx+'" src="'+imgSrc+'" alt="'+s.t+'" style="display:none"><div class="scrim"></div>'+
         '<div class="tile-meta" onclick="event.stopPropagation()">'+
           '<div><small class="t-11">'+s.status+' · '+s.lat+'</small><h3 class="t-20">'+s.t+'</h3></div>'+
           '<div class="tile-links">'+lks+'</div>'+
@@ -614,8 +619,8 @@ SYSTEMS.forEach(function(s,idx){
   );
 });
 function swapTile(idx,gi){
-  var s=SYSTEMS[idx],g=s.gallery[gi],im=document.getElementById("timg-"+idx);
-  if(im){im.src=g.src;im.parentElement.onclick=function(){openLightbox(g.src,s.t+" — "+g.title)}}
+  var s=SYSTEMS[idx],g=s.gallery[gi],im=document.getElementById("timg-"+idx),vd=document.getElementById("tvid-"+idx);
+  if(im&&vd){vd.style.display="none";im.style.display="block";im.src=g.src;im.parentElement.onclick=function(){openLightbox(g.src,s.t+" — "+g.title)}}
   document.getElementById("tile-"+s.id).querySelectorAll(".gtab").forEach(function(b,i){b.classList.toggle("active",i===gi)});
 }
 
