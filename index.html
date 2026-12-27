@@ -267,7 +267,7 @@ a{color:inherit}
         <div class="reading"><b>10,000+</b><span class="t-11">ADVISORS</span><div class="prov">Nivesh AI production CRM &amp; Hinglish call pipeline (Azure).</div></div>
         <div class="reading"><b>&lt;300ms</b><span class="t-11">SPEECH SLA</span><div class="prov">Vaaksudhi 8-lang (240ms) · Vaakify 3-lang (p95 274ms).</div></div>
         <div class="reading"><b>-80%</b><span class="t-11">CRM TIME</span><div class="prov">Automated call-to-CRM extraction via ChromaDB RAG.</div></div>
-        <div class="reading"><b>8 LIVE · 1 TRACE · 2 CODE</b><span class="t-11">11 SYSTEMS</span><div class="prov">8 deployed web apps, 1 recorded eval suite, 2 NDA/research repos.</div></div>
+        <div class="reading"><b>9 LIVE · 1 TRACE · 2 CODE</b><span class="t-11">12 SYSTEMS</span><div class="prov">9 deployed web apps, 1 recorded eval suite, 2 NDA/research repos.</div></div>
       </div>
     </div>
     <div class="top-actions">
@@ -282,14 +282,28 @@ a{color:inherit}
     <div class="ins-hdr">
       <div class="ins-tabs">
         <button type="button" class="ins-tab active" id="tab-inspect" onclick="setMode('inspect')">INSPECT</button>
-        <button type="button" class="ins-tab" id="tab-reel" onclick="setMode('reel')">▶ GENRE REEL</button>
+        <button type="button" class="ins-tab" id="tab-reel" onclick="setMode('reel')">▶ STORY REEL</button>
       </div>
       <span class="ins-status t-11"><span class="ins-dot" id="ins-dot"></span><span id="ins-state">LIVE</span></span>
     </div>
     <div class="ins-media" id="ins-media">
       <video id="ins-video" autoplay loop muted playsinline poster="assets/firebot_render_console.png" src="assets/videos/firebot.mp4"></video>
-      <canvas id="reel-canvas"></canvas>
-      <button type="button" class="reel-audio" id="reel-audio-btn" onclick="toggleReelAudio(event)">🔊 AUDIO OFF</button>
+      <div id="story-stage" style="display:none;position:absolute;inset:0;z-index:3;background:linear-gradient(180deg,rgba(4,5,8,0.45) 0%,rgba(4,5,8,0.92) 82%);padding:12px;flex-direction:column;justify-content:space-between">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:6px">
+          <div id="story-acts" style="display:flex;gap:4px">
+            <button type="button" class="ins-tab active" onclick="event.stopPropagation();setAct(0)">01 PROBLEM</button>
+            <button type="button" class="ins-tab" onclick="event.stopPropagation();setAct(1)">02 INSIGHT</button>
+            <button type="button" class="ins-tab" onclick="event.stopPropagation();setAct(2)">03 ENGINE</button>
+            <button type="button" class="ins-tab" onclick="event.stopPropagation();setAct(3)">04 IMPACT</button>
+          </div>
+          <button type="button" class="ins-tab" id="reel-audio-btn" onclick="toggleReelAudio(event)">🔊</button>
+        </div>
+        <div>
+          <div class="t-11" id="story-kicker" style="color:var(--gold);margin-bottom:4px">01 // THE PROBLEM</div>
+          <div class="t-13" id="story-text" style="color:var(--ink);font-weight:600"></div>
+          <div style="height:2px;background:var(--seam);margin-top:10px"><div id="story-prog" style="height:100%;width:0%;background:var(--gold);transition:width .1s linear"></div></div>
+        </div>
+      </div>
     </div>
     <div class="ins-body">
       <h2 class="t-20" id="ins-title">FireBot (NIRVANA)</h2>
@@ -354,7 +368,7 @@ a{color:inherit}
 
   <div class="sec-hdr">
     <h2 class="t-32">Shipped Systems</h2>
-    <span class="t-11" style="color:var(--body)">11 PROJECTS · CLICK ANY TILE TO ENLARGE</span>
+    <span class="t-11" style="color:var(--body)">12 PROJECTS · CLICK ANY TILE TO ENLARGE</span>
   </div>
   <div class="plate" id="bento"></div>
 
@@ -409,7 +423,13 @@ a{color:inherit}
 var G="https://github.com/darayavahoush/";
 var SYSTEMS=[
   {id:"firebot",span:"c8",t:"FireBot (NIRVANA)",status:"LIVE",lat:"14ms/step",scl:"8 Rooms 3D",prv:"MuJoCo sim",color:0xe5c17b,
-   genre:"SYNTH",chapters:["CH. I — THERMAL LOCK","CH. II — RRT* NAVIGATION","CH. III — EIF SENSOR FUSION"],
+   genre:"SYNTH",
+   story:[
+     "Robotics RL fails on hardware when fire & smoke dynamics aren't physically modeled first.",
+     "Train Deep RL inside an 8-room MuJoCo 3D physics world with volumetric fire before real deployment.",
+     "Fuses FLIR thermal + LiDAR via Extended Information Filter (EIF) and RRT* path planning.",
+     "Helps robotics researchers benchmark autonomous hazard navigation safely in real time."
+   ],
    d:"MuJoCo 3D firefighting RL agent with EIF fusion & RRT* SLAM.",
    live:"https://firebot-api.onrender.com",code:"firebot",
    gallery:[
@@ -419,44 +439,114 @@ var SYSTEMS=[
      {title:"Thermal",src:"assets/firebot_live_ops.png"},
      {title:"EIF Arch",src:"assets/firebot_architecture.png"}
    ]},
+  {id:"nriti",span:"c4",t:"Nriti",status:"LIVE",lat:"Offline PWA",scl:"18+ India",prv:"AES-256-GCM",color:0x34d399,
+   genre:"SHEET",
+   story:[
+     "Indian students face ₹2,000+ therapy barriers & unsafe AI bots that fake emotional attachment.",
+     "Zero companion personas or guilt streaks—combine private sanctuaries with real ₹100+ human care.",
+     "3-tier EN/HI/Hinglish risk classifier (Tele-MANAS 14416), AES-256-GCM storage & offline SW.",
+     "Helps Indian college students access immediate crisis safety, grounding & affordable counsellors."
+   ],
+   d:"Offline-resilient student wellbeing & crisis safety PWA with 12 sanctuaries & EN/HI/Hinglish risk triage.",
+   live:"https://nriti.vercel.app",code:"nriti",img:"assets/nriti_preview.png"},
   {id:"nivesh",span:"c4",t:"Nivesh AI",status:"CODE ONLY",lat:"190ms RAG",scl:"10,000+ Users",prv:"-80% CRM time",color:0x38bdf8,
-   genre:"MONOGRAPH",chapters:["CH. I — HINGLISH STT","CH. II — CHROMA CITATION","CH. III — CRM EXTRACTION"],
+   genre:"MONOGRAPH",
+   story:[
+     "Financial advisors spent hours manually transcribing noisy Hinglish calls into CRM follow-ups.",
+     "Pair dual-engine Hinglish STT (Whisper + Sarvam) with spectral denoising & citation-locked RAG.",
+     "Containerized FastAPI + Azure AI Foundry + ChromaDB extracts verified action items automatically.",
+     "Serves 10,000+ financial advisors in production, cutting CRM turnaround time by 80%."
+   ],
    d:"Dual-engine Hinglish STT + ChromaDB RAG cutting advisor CRM time by 80%.",
    code:"nivesh-portfolio-pipeline",img:"assets/nivesh_preview.png"},
   {id:"vaaksudhi",span:"c4",t:"Vaaksudhi",status:"LIVE",lat:"240ms",scl:"8 Languages",prv:"LangGraph",color:0xe5c17b,
-   genre:"SHEET",chapters:["CH. I — PHONEME SCORE","CH. II — Q-POLICY","CH. III — 8-LANG CLINIC"],
+   genre:"SHEET",
+   story:[
+     "Pediatric speech screening tools lacked support for Indian regional languages & adaptive pacing.",
+     "Orchestrate 4 diagnostic modules via LangGraph with Q-learning difficulty adaptation.",
+     "Runs Faster-Whisper, Vosk & Kokoro-82M ONNX with phoneme-level scoring across 8 languages.",
+     "Helps speech-language pathologists & families screen children early in their native tongue."
+   ],
    d:"8-language pediatric speech diagnostic platform via LangGraph & Q-learning.",
    live:"https://vaaksudhi.manaslearning.com",code:"agenti_ai",img:"assets/vaaksudhi_preview.png"},
   {id:"vaakify",span:"c4",t:"Vaakify",status:"LIVE",lat:"274ms p95",scl:"3 Languages",prv:"Praat F1/F2",color:0x38bdf8,
-   genre:"SHEET",chapters:["CH. I — FORMANT TRACK","CH. II — JITTER/SHIMMER","CH. III — BIOFEEDBACK"],
+   genre:"SHEET",
+   story:[
+     "Kids disengage from repetitive speech drills without immediate, playful visual biofeedback.",
+     "Extract real acoustic biomarkers (jitter, shimmer, F1/F2 formants) in real time under 300ms.",
+     "Streams audio over FastAPI WebSockets to animate companion characters on every spoken phoneme.",
+     "Helps children practice speech therapy consistently across English, Hindi, and Kannada."
+   ],
    d:"Real-time speech biofeedback tracking jitter, shimmer & F1/F2 formants.",
    live:"https://vaakify.manaslearning.com",code:"speech-repeater",img:"assets/vaakify_preview.png"},
   {id:"kelvin",span:"c4",t:"Kelvin Eval Harness",status:"RECORDED TRACE",lat:"0.002s",scl:"7-Test Suite",prv:"0% drift",color:0xa78bfa,
-   genre:"MONOGRAPH",chapters:["CH. I — BOUNDARY GATE","CH. II — --LLM FALLBACK","CH. III — COST BENCHMARK"],
+   genre:"MONOGRAPH",
+   story:[
+     "Teams send every support email to an LLM even when 70% of triage is deterministic.",
+     "Enforce a strict deterministic-first boundary so the LLM only runs on ambiguous threads.",
+     "Ships a 0.002s 7-test automated eval harness & EVAL_AND_COST.md latency benchmarks.",
+     "Helps engineering teams cut token spend and eliminate regression drift in inbox triage."
+   ],
    d:"Deterministic-first inbox triage with strict LLM boundary & eval suite.",
    code:"kelvin-inbox-triage",img:"assets/kelvin_preview.png"},
-  {id:"aegis",span:"c6",t:"Aegis Disaster Swarm",status:"LIVE",lat:"32ms/tick",scl:"Swarm Sim",prv:"MCTS + A*",color:0xe5c17b,
-   genre:"SYNTH",chapters:["CH. I — DRONE DISPATCH","CH. II — WEATHER MCTS","CH. III — RESCUE TELEMETRY"],
+  {id:"aegis",span:"c4",t:"Aegis Disaster Swarm",status:"LIVE",lat:"32ms/tick",scl:"Swarm Sim",prv:"MCTS + A*",color:0xe5c17b,
+   genre:"SYNTH",
+   story:[
+     "Single-agent rescue planners break when battery, weather, and casualties shift simultaneously.",
+     "Coordinate heterogeneous drones, medics, and ground rovers using MCTS + A* replanning.",
+     "Streams multi-agent swarm state over FastAPI WebSockets at 32ms per simulation tick.",
+     "Helps disaster-response researchers test decentralized allocation under live constraints."
+   ],
    d:"Multi-agent drone & medical rescue swarm under live weather constraints.",
    live:"https://aegis-sim-qder.onrender.com",code:"disaster-response-game",img:"assets/aegis_preview.png"},
   {id:"tripwire",span:"c6",t:"Tripwire Edge CV",status:"LIVE",lat:"46ms p95",scl:"CPU RTSP",prv:"OpenCV BG",color:0x38bdf8,
-   genre:"GENERATIVE",chapters:["CH. I — BG SUBTRACTION","CH. II — CENTROID TRACK","CH. III — VIRTUAL TRIPWIRE"],
+   genre:"GENERATIVE",
+   story:[
+     "Heavy YOLO/GPU pipelines are too expensive for municipal CCTV cameras on edge CPUs.",
+     "Use Gaussian background subtraction + centroid tracking across virtual tripwires on CPU alone.",
+     "Processes RTSP streams in FastAPI + Docker at 46ms p95 latency with zero GPU dependency.",
+     "Helps traffic engineers monitor live vehicle counts on low-cost edge hardware."
+   ],
    d:"CPU-only RTSP vehicle detection & centroid tracking at sub-50ms latency.",
    live:"https://tripwire-inky.vercel.app",code:"vehicle-counter",img:"assets/tripwire_preview.png"},
-  {id:"arm",span:"c4",t:"3-DOF Robotic Arm IK",status:"LIVE",lat:"4ms IK",scl:"3-DOF RRR",prv:"Three.js",color:0xf8fafc,
-   genre:"SYNTH",chapters:["CH. I — JACOBIAN DLS","CH. II — WORKSPACE HULL","CH. III — TORQUE PLOT"],
+  {id:"arm",span:"c6",t:"3-DOF Robotic Arm IK",status:"LIVE",lat:"4ms IK",scl:"3-DOF RRR",prv:"Three.js",color:0xf8fafc,
+   genre:"SYNTH",
+   story:[
+     "Inverse kinematics singularities and workspace limits are hard to intuit from equations alone.",
+     "Build a browser-native damped least-squares IK solver with live 3D Three.js visualization.",
+     "Computes RRR/PPP joint angles, singularities & torque plots in 4ms per frame.",
+     "Helps robotics students and engineers inspect 3-DOF kinematics interactively."
+   ],
    d:"Spatial manipulator with damped least-squares inverse kinematics.",
    live:"https://robotic-manipulator-bice.vercel.app",code:"robotic-manipulator",img:"assets/robotic_arm_preview.png"},
   {id:"geco",span:"c4",t:"GECO-Enhanced",status:"CODE ONLY",lat:"85ms/pair",scl:"Zero-Shot",prv:"DINOv2 + POT",color:0xa78bfa,
-   genre:"GENERATIVE",chapters:["CH. I — VIT FEATURES","CH. II — SINKHORN OT","CH. III — POSE MATCH"],
+   genre:"GENERATIVE",
+   story:[
+     "Classical keypoint matchers fail across extreme viewpoint shifts and different object instances.",
+     "Pair dense DINOv2 ViT patch descriptors with Sinkhorn-regularized Optimal Transport.",
+     "Finds zero-shot semantic correspondences in PyTorch without task-specific keypoint labels.",
+     "Helps vision researchers align anatomy and objects across unseen poses."
+   ],
    d:"Zero-shot semantic correspondence via DINOv2 & Sinkhorn Optimal Transport.",
    code:"geco",img:"assets/geco_preview.png"},
   {id:"nyayai",span:"c4",t:"NyayAI Legal RAG",status:"LIVE",lat:"210ms",scl:"IPC + BNS",prv:"ChromaDB",color:0xe5c17b,
-   genre:"MONOGRAPH",chapters:["CH. I — STATUTE INDEX","CH. II — BAIL MODEL","CH. III — CITED OUTPUT"],
+   genre:"MONOGRAPH",
+   story:[
+     "India's shift from IPC to BNS created confusion over mapped sections and bail precedents.",
+     "Index verified IPC/BNS statutes in ChromaDB so every legal answer cites exact sections.",
+     "Containerized FastAPI service combines bail outcome modeling with grounded dense retrieval.",
+     "Helps legal researchers & citizens look up accurate statutory mappings without hallucination."
+   ],
    d:"Verified IPC & BNS statutory citations via ChromaDB dense retrieval.",
    live:"https://nyay-guide.onrender.com",code:"nyayai",img:"assets/nyayai_preview.png"},
-  {id:"intheirworld",span:"c12",t:"In Their World",status:"LIVE",lat:"16ms UI",scl:"4 Modules",prv:"Vercel",color:0x38bdf8,
-   genre:"SHEET",chapters:["CH. I — SENSORY OVERLOAD","CH. II — ATTENTION LENS","CH. III — CAREGIVER GUIDE"],
+  {id:"intheirworld",span:"c4",t:"In Their World",status:"LIVE",lat:"16ms UI",scl:"4 Modules",prv:"Vercel",color:0x38bdf8,
+   genre:"SHEET",
+   story:[
+     "Neurotypical caregivers often misunderstand sensory overload and auditory processing load.",
+     "Simulate autism, ADHD, dyslexia, and speech differences interactively with real audio/visuals.",
+     "Calibrated with Indian prevalence stats & evidence-based caregiver strategies on Vercel.",
+     "Helps teachers, parents, and peers build practical empathy in minutes."
+   ],
    d:"Interactive sensory & speech simulations of neurodivergent experiences.",
    live:"https://intheirworld.vercel.app",code:"in-their-world",img:"assets/intheirworld_preview.png"}
 ];
@@ -493,64 +583,34 @@ function setMode(m){
   insMode=m;
   document.getElementById("tab-inspect").classList.toggle("active",m==="inspect");
   document.getElementById("tab-reel").classList.toggle("active",m==="reel");
-  document.getElementById("ins-video").style.display=(m==="inspect")?"block":"none";
-  document.getElementById("reel-canvas").style.display=(m==="reel")?"block":"none";
-  document.getElementById("reel-audio-btn").style.display=(m==="reel")?"block":"none";
+  document.getElementById("story-stage").style.display=(m==="reel")?"flex":"none";
   if(m==="reel")startGenreReel();
-  else stopReelAudio();
+  else{clearInterval(storyTimer);stopReelAudio();}
 }
 
-/* Per-Project Genre Reel (Music + Art + Book Chapters + Voice Hook) */
-var reelRaf=null,reelTick=0,reelLoadedSrc="",reelImg=new Image();
+/* 4-Act Story Reel Engine (Problem -> Insight -> Engine -> Impact + Video Backdrop + Sound) */
+var storyAct=0,storyTimer=null,ACT_LABELS=["01 // THE PROBLEM","02 // MY INSIGHT","03 // WHAT IT DOES","04 // WHO IT HELPS"];
+function setAct(i){
+  storyAct=i%4;
+  var s=SYSTEMS[activeIdx];
+  document.getElementById("story-kicker").textContent=ACT_LABELS[storyAct];
+  document.getElementById("story-text").textContent=(s.story&&s.story[storyAct])||s.d;
+  document.querySelectorAll("#story-acts button").forEach(function(b,idx){b.classList.toggle("active",idx===storyAct)});
+  var p=document.getElementById("story-prog");
+  p.style.transition="none";p.style.width="0%";
+  setTimeout(function(){p.style.transition="width 3.6s linear";p.style.width="100%"},30);
+}
 function startGenreReel(){
-  var s=SYSTEMS[activeIdx],src=s.gallery?s.gallery[0].src:s.img;
-  if(reelLoadedSrc!==src){reelLoadedSrc=src;reelImg.src=src}
-  reelTick=0;
-  if(reelRaf)cancelAnimationFrame(reelRaf);
-  var cv=document.getElementById("reel-canvas"),ctx=cv.getContext("2d");
-  function draw(){
-    var dpr=Math.min(window.devicePixelRatio||1,2);
-    var w=cv.clientWidth||388,h=cv.clientHeight||218;
-    if(cv.width!==Math.round(w*dpr)){cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr)}
-    ctx.save();ctx.scale(dpr,dpr);
-    reelTick+=0.016;
-    var chIdx=Math.floor(reelTick/4)%3;
-    ctx.fillStyle="#030407";ctx.fillRect(0,0,w,h);
-    if(reelImg.complete&&reelImg.naturalWidth){
-      var z=1.04+Math.sin(reelTick*0.4)*0.04;
-      ctx.globalAlpha=0.55;
-      ctx.drawImage(reelImg,(w-w*z)/2,(h-h*z)/2,w*z,h*z);
-      ctx.globalAlpha=1;
-    }
-    /* Genre-Specific Art Overlay */
-    if(s.genre==="SYNTH"){
-      ctx.strokeStyle="rgba(229,193,123,0.6)";ctx.lineWidth=1.5;
-      ctx.strokeRect(12,12,w-24,h-24);
-      ctx.beginPath();ctx.moveTo(12,(reelTick*40)%h);ctx.lineTo(w-12,(reelTick*40)%h);ctx.stroke();
-    } else if(s.genre==="SHEET"){
-      ctx.strokeStyle="rgba(56,189,248,0.45)";ctx.lineWidth=1;
-      for(var l=0;l<5;l++){var sy=h*0.42+l*8;ctx.beginPath();for(var x=20;x<w-20;x+=6){var y=sy+Math.sin(x*0.04+reelTick*3+l)*4;x===20?ctx.moveTo(x,y):ctx.lineTo(x,y)}ctx.stroke()}
-    } else if(s.genre==="MONOGRAPH"){
-      ctx.fillStyle="rgba(4,5,8,0.65)";ctx.fillRect(16,16,w*0.58,h-32);
-      ctx.strokeStyle="#e5c17b";ctx.strokeRect(16,16,w*0.58,h-32);
-    } else {
-      ctx.fillStyle="#38bdf8";
-      for(var p=0;p<8;p++){var px=w*0.2+Math.sin(reelTick+p)*w*0.3+w*0.3,py=h*0.3+Math.cos(reelTick*0.8+p*2)*h*0.25;ctx.fillRect(px,py,5,5)}
-    }
-    ctx.fillStyle="rgba(4,5,8,0.82)";ctx.fillRect(0,h-56,w,56);
-    ctx.fillStyle="#e5c17b";ctx.font="700 10px Archivo";ctx.fillText(s.genre+" REEL · "+s.chapters[chIdx],12,h-34);
-    ctx.fillStyle="#f4f6f8";ctx.font="700 14px Archivo";ctx.fillText(s.t+" — "+s.lat,12,h-14);
-    ctx.restore();
-    if(insMode==="reel")reelRaf=requestAnimationFrame(draw);
-  }
-  draw();
-  if(reelAudioOn)playGenreAudio(s);
+  clearInterval(storyTimer);
+  setAct(0);
+  storyTimer=setInterval(function(){if(insMode==="reel")setAct(storyAct+1)},3700);
+  if(reelAudioOn)playGenreAudio(SYSTEMS[activeIdx]);
 }
 
 function toggleReelAudio(e){
   e.stopPropagation();
   reelAudioOn=!reelAudioOn;
-  document.getElementById("reel-audio-btn").textContent=reelAudioOn?"🔊 AUDIO ON":"🔊 AUDIO OFF";
+  document.getElementById("reel-audio-btn").textContent=reelAudioOn?"🔊 ON":"🔊";
   if(reelAudioOn)playGenreAudio(SYSTEMS[activeIdx]);
   else stopReelAudio();
 }
