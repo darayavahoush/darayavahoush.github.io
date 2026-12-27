@@ -199,23 +199,36 @@ a{color:inherit}
 }
 .rag-passage.closed{border-left-color:var(--warn);color:var(--warn)}
 
-/* Visual Tiles */
-.tile-img{position:relative;height:100%;min-height:260px;cursor:zoom-in}
-.c8 .tile-img,.c12 .tile-img{min-height:360px}
+/* Visual Tiles (Unobstructed 16:9 Video + Machined Footer) */
+.tile-img{position:relative;aspect-ratio:16/9;background:#020305;cursor:pointer;overflow:hidden;border-bottom:1px solid var(--seam)}
+.c8 .tile-img{aspect-ratio:21/9}
 .tile-img img,.tile-img video{width:100%;height:100%;object-fit:cover;object-position:top center;display:block;transition:transform .35s ease}
 .cell:hover .tile-img img,.cell:hover .tile-img video{transform:scale(1.02)}
-.scrim{position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,5,8,0.06) 25%,rgba(4,5,8,0.92) 96%);pointer-events:none}
-.tile-meta{
-  position:absolute;bottom:0;left:0;right:0;padding:16px;z-index:2;
-  display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;
-}
-.tile-meta small{display:block;color:var(--body);margin-bottom:4px}
-.tile-links{display:flex;gap:8px}
-.tile-links a{
+.tile-body{padding:16px;display:flex;flex-direction:column;gap:8px;position:relative;z-index:2}
+.tile-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.tile-desc{color:var(--body);margin:0}
+.tile-foot{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-top:4px}
+.tile-links{display:flex;gap:8px;flex-wrap:wrap}
+.tile-links a,.tile-links button{
   padding:4px 12px;font:700 11px var(--f);font-variation-settings:"wdth" 88;letter-spacing:0.08em;
-  text-decoration:none;border:1px solid var(--seam-hi);background:var(--plate);color:var(--ink);
+  text-decoration:none;border:1px solid var(--seam-hi);background:var(--plate);color:var(--ink);cursor:pointer;
 }
-.tile-links a.primary{background:var(--gold);color:#040508;border-color:var(--gold)}
+.tile-links a.primary,.tile-links button.primary{background:var(--gold);color:#040508;border-color:var(--gold)}
+
+/* Full-Screen Project Spotlight Modal */
+.spot-modal{position:fixed;inset:0;background:rgba(2,3,6,0.94);z-index:10000;display:none;align-items:center;justify-content:center;padding:20px}
+.spot-modal.open{display:flex}
+.spot-box{
+  width:min(1160px,100%);max-height:92vh;overflow-y:auto;background:var(--plate);
+  border:1px solid var(--seam-hi);display:grid;grid-template-columns:1.35fr 1fr;gap:1px;background-clip:padding-box;
+}
+.spot-media{background:#020305;display:flex;flex-direction:column;justify-content:center;border-right:1px solid var(--seam);position:relative}
+.spot-media video,.spot-media img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.spot-info{padding:20px;display:flex;flex-direction:column;justify-content:space-between;gap:12px}
+.spot-acts{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--seam);border:1px solid var(--seam)}
+.spot-act{padding:10px;background:#05070c}
+.spot-act small{display:block;color:var(--gold);margin-bottom:4px}
+.spot-act p{margin:0;color:var(--body);font-size:12px;line-height:1.4}
 
 .gtabs{position:absolute;top:12px;left:12px;z-index:3;display:flex;gap:4px;flex-wrap:wrap}
 .gtab{
@@ -249,6 +262,8 @@ a{color:inherit}
   .stage{height:auto;min-height:100vh;padding-bottom:68px}
   .top-bar{position:relative;top:0;left:0;right:0;padding:16px;flex-direction:column}
   .inspector{position:relative;top:auto;right:auto;width:calc(100% - 32px);margin:12px auto 0}
+  .spot-box{grid-template-columns:1fr}
+  .spot-media{border-right:none;border-bottom:1px solid var(--seam)}
   .c12,.c8,.c6,.c4,.c3{grid-column:span 12}
 }
 </style>
@@ -418,6 +433,35 @@ a{color:inherit}
   </div>
 </div>
 
+<div id="spot-modal" class="spot-modal" onclick="if(event.target===this)closeSpotlight()">
+  <div class="spot-box">
+    <div class="spot-media">
+      <video id="spot-video" autoplay loop muted controls playsinline></video>
+    </div>
+    <div class="spot-info">
+      <div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+          <span class="t-11" id="spot-status" style="color:var(--gold)">LIVE</span>
+          <div style="display:flex;gap:6px">
+            <button type="button" class="c-btn" onclick="openSpotlight(spotIdx-1)">← PREV</button>
+            <button type="button" class="c-btn" onclick="openSpotlight(spotIdx+1)">NEXT →</button>
+            <button type="button" class="c-btn warn" onclick="closeSpotlight()">ESC ✕</button>
+          </div>
+        </div>
+        <h2 class="t-20" id="spot-title"></h2>
+        <p class="t-13" id="spot-desc" style="margin:6px 0 12px;color:var(--body)"></p>
+        <div class="spec-strip">
+          <div class="spec-cell"><small class="t-11">LATENCY</small><b id="spot-lat"></b></div>
+          <div class="spec-cell"><small class="t-11">SCALE</small><b id="spot-scl"></b></div>
+          <div class="spec-cell"><small class="t-11">PROVENANCE</small><b id="spot-prv"></b></div>
+        </div>
+        <div class="spot-acts" id="spot-acts"></div>
+      </div>
+      <div class="ins-links" id="spot-links"></div>
+    </div>
+  </div>
+</div>
+
 <div id="lightbox" class="lightbox" onclick="closeLightbox(event)">
   <button type="button" class="lightbox-close" onclick="closeLightbox(event)" aria-label="Close">&times;</button>
   <div>
@@ -572,7 +616,7 @@ function selectSystem(idx){
   vid.poster=imgSrc;
   vid.src="assets/videos/"+s.id+".mp4";
   vid.play().catch(function(){});
-  document.getElementById("ins-media").onclick=function(){if(insMode==="inspect")openLightbox(imgSrc,s.t+" — "+s.status)};
+  document.getElementById("ins-media").onclick=function(){if(insMode==="inspect")openSpotlight(idx)};
   document.getElementById("ins-title").textContent=s.t;
   document.getElementById("ins-line").textContent=s.d;
   document.getElementById("sp-lat").textContent=s.lat;
@@ -674,14 +718,15 @@ SYSTEMS.forEach(function(s,idx){
   lks+='<a href="'+G+s.code+'" target="_blank" rel="noopener">CODE</a>';
   bento.insertAdjacentHTML("beforeend",
     '<div class="cell '+s.span+'" id="tile-'+s.id+'">'+
-      '<div class="tile-img" onclick="openLightbox(\''+imgSrc+'\',\''+s.t+'\')">'+
+      '<div class="tile-img" onclick="openSpotlight('+idx+')">'+
         tabs+
         '<video id="tvid-'+idx+'" autoplay loop muted playsinline preload="metadata" poster="'+imgSrc+'" src="assets/videos/'+s.id+'.mp4"></video>'+
-        '<img id="timg-'+idx+'" src="'+imgSrc+'" alt="'+s.t+'" style="display:none"><div class="scrim"></div>'+
-        '<div class="tile-meta" onclick="event.stopPropagation()">'+
-          '<div><small class="t-11">'+s.status+' · '+s.lat+'</small><h3 class="t-20">'+s.t+'</h3></div>'+
-          '<div class="tile-links">'+lks+'</div>'+
-        '</div>'+
+        '<img id="timg-'+idx+'" src="'+imgSrc+'" alt="'+s.t+'" style="display:none">'+
+      '</div>'+
+      '<div class="tile-body">'+
+        '<div class="tile-top"><h3 class="t-20">'+s.t+'</h3><span class="t-11" style="color:var(--gold)">'+s.status+' · '+s.lat+'</span></div>'+
+        '<p class="t-13 tile-desc">'+s.d+'</p>'+
+        '<div class="tile-foot"><span class="t-11 num" style="color:var(--mut)">'+s.scl+' · '+s.prv+'</span><div class="tile-links"><button type="button" class="primary" onclick="openSpotlight('+idx+')">DEEP DIVE ↗</button>'+lks+'</div></div>'+
       '</div>'+
     '</div>'
   );
@@ -877,8 +922,33 @@ document.getElementById("cmd-input").addEventListener("keydown",function(e){
   if(e.key==="Escape"){closeCmd();return}
   if(e.key==="Enter"&&curCmdItems.length){e.preventDefault();runCmdItem(curCmdItems[0])}
 });
+var spotIdx=0;
+function openSpotlight(idx){
+  spotIdx=(idx+SYSTEMS.length)%SYSTEMS.length;
+  var s=SYSTEMS[spotIdx],imgSrc=s.gallery?s.gallery[0].src:s.img;
+  var sv=document.getElementById("spot-video");
+  sv.poster=imgSrc;sv.src="assets/videos/"+s.id+".mp4";sv.play().catch(function(){});
+  document.getElementById("spot-status").textContent=String(spotIdx+1).padStart(2,"0")+" / 12 · "+s.status;
+  document.getElementById("spot-title").textContent=s.t;
+  document.getElementById("spot-desc").textContent=s.d;
+  document.getElementById("spot-lat").textContent=s.lat;
+  document.getElementById("spot-scl").textContent=s.scl;
+  document.getElementById("spot-prv").textContent=s.prv;
+  var acts=["01 PROBLEM","02 INSIGHT","03 ENGINE","04 IMPACT"];
+  document.getElementById("spot-acts").innerHTML=(s.story||[]).map(function(txt,i){
+    return '<div class="spot-act"><small class="t-11">'+acts[i]+'</small><p>'+txt+'</p></div>';
+  }).join('');
+  var lks='';
+  if(s.live)lks+='<a class="primary" href="'+s.live+'" target="_blank" rel="noopener">LAUNCH LIVE ↗</a>';
+  lks+='<a href="'+G+s.code+'" target="_blank" rel="noopener">GITHUB CODE ↗</a>';
+  document.getElementById("spot-links").innerHTML=lks;
+  document.getElementById("spot-modal").classList.add("open");
+  document.body.style.overflow="hidden";
+  selectSystem(spotIdx);
+}
+function closeSpotlight(){document.getElementById("spot-modal").classList.remove("open");document.body.style.overflow=""}
 document.addEventListener("keydown",function(e){
-  if(e.key==="Escape"){closeLightbox();closeCmd();closeConnect();return}
+  if(e.key==="Escape"){closeLightbox();closeCmd();closeConnect();closeSpotlight();return}
   if(document.activeElement&&document.activeElement.tagName==="INPUT")return;
   if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==="k"){e.preventDefault();openCmd();return}
   if(e.key==="ArrowRight")selectSystem(activeIdx+1);
