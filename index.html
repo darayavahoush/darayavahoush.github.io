@@ -205,9 +205,14 @@ a{color:inherit}
 .res-cell b{display:block;font:700 15px var(--f);color:var(--ink)}
 .res-cell span{display:block;margin-top:4px;font:700 10px var(--m);color:var(--gold)}
 
-/* Lightbox & Cmd+K */
-.lightbox,.cmd-modal{position:fixed;inset:0;background:rgba(2,3,6,0.92);backdrop-filter:blur(14px);z-index:10000;display:none;align-items:center;justify-content:center;padding:20px}
-.lightbox.open,.cmd-modal.open{display:flex}
+/* Lightbox, Connect & Cmd+K */
+.lightbox,.cmd-modal,.conn-modal{position:fixed;inset:0;background:rgba(2,3,6,0.92);backdrop-filter:blur(14px);z-index:10000;display:none;align-items:center;justify-content:center;padding:20px}
+.lightbox.open,.cmd-modal.open,.conn-modal.open{display:flex}
+.conn-box{width:min(460px,100%);padding:22px;background:#0a0d15;border:1px solid var(--seam-hi);position:relative}
+.conn-box h3{margin:0 0 6px;font:700 20px var(--f);color:var(--ink)}
+.conn-box p{margin:0 0 16px;font:500 12.5px var(--m);color:var(--gold)}
+.conn-row{display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.conn-row a,.conn-row button{flex:1;min-width:120px;text-align:center}
 .lightbox-img{max-width:95vw;max-height:84vh;border:1px solid var(--seam-hi)}
 .lightbox-caption{margin-top:12px;color:var(--ink);font:600 13px var(--m);text-align:center}
 .lightbox-close{position:absolute;top:20px;right:24px;width:38px;height:38px;background:var(--gold);color:#040508;font-size:22px;font-weight:800;border:none;cursor:pointer}
@@ -247,7 +252,7 @@ a{color:inherit}
       <a class="btn" href="#plate">INSTRUMENTS ↓</a>
       <button type="button" class="btn" id="synth-btn">⚡ PULSE</button>
       <button type="button" class="btn" onclick="openCmd()">⌘K</button>
-      <a class="btn gold" href="mailto:ananyasridhar108@gmail.com">CONNECT</a>
+      <button type="button" class="btn gold" onclick="openConnect()">CONNECT</button>
     </div>
   </div>
 
@@ -302,6 +307,23 @@ a{color:inherit}
     <a class="cell c3 res-cell" href="resumes/Ananya_Sridhar_Resume_Robotics_CV.pdf" download><b>Robotics &amp; CV</b><span>MUJOCO &amp; CV · PDF ↓</span></a>
   </div>
 </main>
+
+<div id="conn-modal" class="conn-modal" onclick="if(event.target===this)closeConnect()">
+  <div class="conn-box">
+    <button type="button" class="lightbox-close" style="top:12px;right:12px;width:30px;height:30px;font-size:18px" onclick="closeConnect()" aria-label="Close">&times;</button>
+    <h3>ANANYA SRIDHAR</h3>
+    <p>IMMEDIATE AVAILABILITY (&le;15 DAYS) · AI/ML ENGINEER</p>
+    <div class="conn-row">
+      <button type="button" class="btn gold" id="copy-email-btn" onclick="copyEmail()">COPY EMAIL</button>
+      <a class="btn" href="mailto:ananyasridhar108@gmail.com">OPEN MAIL APP ↗</a>
+    </div>
+    <div class="conn-row">
+      <a class="btn" href="https://www.linkedin.com/in/ananya-sridhar-ai" target="_blank" rel="noopener">LINKEDIN ↗</a>
+      <a class="btn" href="https://github.com/darayavahoush" target="_blank" rel="noopener">GITHUB ↗</a>
+    </div>
+    <div style="font:600 11.5px var(--m);color:var(--body);margin-top:6px">ananyasridhar108@gmail.com</div>
+  </div>
+</div>
 
 <div id="cmd-modal" class="cmd-modal" onclick="if(event.target===this)closeCmd()">
   <div class="cmd-box">
@@ -584,11 +606,19 @@ function renderCmd(q){
 }
 function openCmd(){document.getElementById("cmd-modal").classList.add("open");renderCmd("");setTimeout(function(){document.getElementById("cmd-input").focus()},20)}
 function closeCmd(){document.getElementById("cmd-modal").classList.remove("open")}
+function openConnect(){document.getElementById("conn-modal").classList.add("open")}
+function closeConnect(){document.getElementById("conn-modal").classList.remove("open")}
+function copyEmail(){
+  var btn=document.getElementById("copy-email-btn");
+  if(navigator.clipboard){navigator.clipboard.writeText("ananyasridhar108@gmail.com").catch(function(){})}
+  btn.textContent="COPIED ✓";
+  setTimeout(function(){btn.textContent="COPY EMAIL"},1800);
+}
 document.getElementById("cmd-input").oninput=function(e){renderCmd(e.target.value)};
 document.addEventListener("keydown",function(e){
   if(document.activeElement&&document.activeElement.tagName==="INPUT")return;
   if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==="k"){e.preventDefault();openCmd();return}
-  if(e.key==="Escape"){closeLightbox();closeCmd();return}
+  if(e.key==="Escape"){closeLightbox();closeCmd();closeConnect();return}
   if(e.key==="ArrowRight")selectSystem(activeIdx+1);
   if(e.key==="ArrowLeft")selectSystem(activeIdx-1);
   if(e.key>="1"&&e.key<="9")selectSystem(Number(e.key)-1);
