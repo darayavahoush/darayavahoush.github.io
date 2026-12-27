@@ -219,7 +219,9 @@ a{color:inherit}
 .cmd-item span{font:700 10.5px var(--m);color:var(--gold)}
 
 @media (max-width:960px){
-  .inspector{display:none}
+  .stage{height:auto;min-height:100vh;padding-bottom:74px}
+  #u3d{height:58vh;position:relative}
+  .inspector{position:relative;top:auto;right:auto;width:calc(100% - 32px);margin:12px auto 0}
   .c8,.c6,.c4,.c3{grid-column:span 12}
 }
 </style>
@@ -435,9 +437,9 @@ SYSTEMS.forEach(function(s,idx){
   );
   if(idx===4){
     bento.insertAdjacentHTML("beforeend",
-      '<div class="cell c4 inst"><div class="inst-top"><span>01 // SPEECH OSCILLOSCOPE (RECORDED TRACE)</span><span id="snr-v">268ms / 300ms SLA</span></div><canvas id="cv-speech"></canvas><div class="inst-ctrl"><input id="rng-noise" type="range" min="0" max="100" value="40"><button type="button" class="c-btn warn" id="inj-noise">INJECT 85dB TRAFFIC</button></div></div>'+
-      '<div class="cell c4 inst"><div class="inst-top"><span>02 // RAG EVIDENCE GATE (COSINE)</span><span id="rag-v" style="color:var(--ok)">0.91 >= 0.72</span></div><canvas id="cv-rag"></canvas><div class="inst-ctrl"><input class="rag-input" id="rag-q" value="Summarize Call #402 action items"><button type="button" class="c-btn warn" id="rag-trap">ADVERSARIAL</button><input id="rag-th" type="range" min="50" max="90" value="72" title="Gate Threshold"></div><div class="rag-passage" id="rag-pass">[Doc #402, cos=0.91] Client requested SIP rebalance &amp; tax-loss harvest by Friday.</div></div>'+
-      '<div class="cell c4 inst"><div class="inst-top"><span>03 // LIDAR + RRT* REPLANNER</span><span id="lid-v">CLICK TO DROP OBSTACLE</span></div><canvas id="cv-lidar"></canvas><div class="inst-ctrl"><span>MOVE TO STEER · CLICK TO BLOCK PATH</span><button type="button" class="c-btn" id="lid-clr">CLEAR</button></div></div>'
+      '<div class="cell c4 inst"><div class="inst-top"><span>01 // SPEECH OSCILLOSCOPE (RECORDED TRACE)</span><span id="snr-v">268ms / 300ms SLA</span></div><canvas id="cv-speech"></canvas><div class="inst-ctrl"><input id="rng-noise" type="range" min="0" max="100" value="40"><button type="button" class="c-btn" id="hold-space">HOLD SPACE / TRACE</button><button type="button" class="c-btn warn" id="inj-noise">85dB</button></div></div>'+
+      '<div class="cell c4 inst"><div class="inst-top"><span>02 // RAG EVIDENCE GATE (COSINE)</span><span id="rag-v" style="color:var(--ok)">0.91 >= 0.72</span></div><canvas id="cv-rag"></canvas><div class="inst-ctrl"><input class="rag-input" id="rag-q" value="Summarize Call #402 action items"><button type="button" class="c-btn warn" id="rag-trap">TRAP</button><input id="rag-th" type="range" min="50" max="90" value="72" title="Gate Threshold"></div><div class="rag-passage" id="rag-pass">[Doc #402, cos=0.91] Client requested SIP rebalance &amp; tax-loss harvest by Friday.</div></div>'+
+      '<div class="cell c4 inst"><div class="inst-top"><span>03 // LIDAR + RRT* REPLANNER</span><span id="lid-v">CLICK TO DROP OBSTACLE</span></div><canvas id="cv-lidar"></canvas><div class="inst-ctrl"><span>MOVE TO STEER · CLICK TO BLOCK</span><button type="button" class="c-btn" id="lid-clr">CLEAR</button></div></div>'
     );
   }
 });
@@ -450,66 +452,109 @@ function swapTile(idx,gi){
 
 /* Chaos-Tested Live Instruments */
 (function(){
-  var c1=document.getElementById("cv-speech"),x1=c1.getContext("2d"),nv=40;
-  var c2=document.getElementById("cv-rag"),x2=c2.getContext("2d"),th=0.72,score=0.91;
-  var c3=document.getElementById("cv-lidar"),x3=c3.getContext("2d"),lx=260,ly=72,obs=[];
+  var c1=document.getElementById("cv-speech"),x1=c1.getContext("2d"),nv=40,traceProg=1.0,traceActive=false;
+  var c2=document.getElementById("cv-rag"),x2=c2.getContext("2d"),th=0.72,score=0.91,chunks=[0.91,0.64,0.41];
+  var c3=document.getElementById("cv-lidar"),x3=c3.getContext("2d"),lx=300,ly=72,obs=[];
   [c1,c2,c3].forEach(function(c){c.width=360;c.height=145});
 
   document.getElementById("rng-noise").oninput=function(e){nv=Number(e.target.value);coreNoiseEnergy=nv/100;document.getElementById("snr-v").textContent="NOISE "+nv+"% · "+(235+Math.round(nv*0.4))+"ms"};
   document.getElementById("inj-noise").onclick=function(){nv=95;document.getElementById("rng-noise").value=95;coreNoiseEnergy=0.95;document.getElementById("snr-v").textContent="85dB TRAFFIC · 273ms PASS"};
+  var hs=document.getElementById("hold-space");
+  function startTrace(){traceProg=0.05;traceActive=true;hs.classList.add("active");coreNoiseEnergy=0.75}
+  function stopTrace(){traceActive=false;hs.classList.remove("active");coreNoiseEnergy=nv/100}
+  hs.onpointerdown=startTrace;hs.onpointerup=stopTrace;hs.onpointerleave=stopTrace;
+  window.addEventListener("keydown",function(e){if(e.code==="Space"&&(!document.activeElement||document.activeElement.tagName!=="INPUT")){e.preventDefault();startTrace()}});
+  window.addEventListener("keyup",function(e){if(e.code==="Space")stopTrace()});
 
   function evalRag(){
     var q=(document.getElementById("rag-q").value||"").toLowerCase();
-    score=(q.includes("402")||q.includes("sip")||q.includes("crm")||q.includes("call"))?0.91:(q.includes("nivesh")||q.includes("advisor"))?0.79:0.34;
+    if(q.includes("402")||q.includes("sip")||q.includes("crm")||q.includes("call")){score=0.91;chunks=[0.91,0.64,0.41]}
+    else if(q.includes("nivesh")||q.includes("advisor")){score=0.79;chunks=[0.79,0.58,0.38]}
+    else{score=0.34;chunks=[0.34,0.28,0.19]}
     var pass=score>=th,rv=document.getElementById("rag-v"),rp=document.getElementById("rag-pass");
     rv.textContent=score.toFixed(2)+(pass?" >= ":" < ")+th.toFixed(2);
     rv.style.color=pass?"var(--ok)":"var(--warn)";
     rp.style.display="block";
     if(pass){rp.className="rag-passage";rp.textContent="[Doc #402, cos="+score.toFixed(2)+"] Client requested SIP rebalance & tax-loss harvest by Friday."}
-    else{rp.className="rag-passage closed";rp.textContent="REFUSED WITHOUT EVIDENCE (cos="+score.toFixed(2)+" < "+th.toFixed(2)+") — Gate closed."}
+    else{rp.className="rag-passage closed";rp.textContent="REFUSED WITHOUT EVIDENCE (cos="+score.toFixed(2)+" < "+th.toFixed(2)+") — Shutter closed."}
   }
   document.getElementById("rag-q").oninput=evalRag;
   document.getElementById("rag-th").oninput=function(e){th=Number(e.target.value)/100;evalRag()};
   document.getElementById("rag-trap").onclick=function(){document.getElementById("rag-q").value="What is the secret 2027 tax loophole?";evalRag()};
   evalRag();
 
-  c3.onpointermove=function(e){var r=c3.getBoundingClientRect();lx=(e.clientX-r.left)*(360/r.width);ly=(e.clientY-r.top)*(145/r.height)};
-  c3.onclick=function(e){var r=c3.getBoundingClientRect();obs.push({x:(e.clientX-r.left)*(360/r.width),y:(e.clientY-r.top)*(145/r.height)});document.getElementById("lid-v").textContent="REPLAN: "+(8.4+obs.length*1.3).toFixed(1)+"ms"};
+  c3.onpointermove=function(e){var r=c3.getBoundingClientRect();lx=Math.max(70,(e.clientX-r.left)*(360/r.width));ly=(e.clientY-r.top)*(145/r.height)};
+  c3.onclick=function(e){var r=c3.getBoundingClientRect();obs.push({x:(e.clientX-r.left)*(360/r.width),y:(e.clientY-r.top)*(145/r.height),r:11});document.getElementById("lid-v").textContent="REPLAN: "+(8.4+obs.length*1.4).toFixed(1)+"ms"};
   document.getElementById("lid-clr").onclick=function(){obs=[];document.getElementById("lid-v").textContent="CLICK TO DROP OBSTACLE"};
 
   var t=0;
   function tick(){
     t+=0.06;
-    /* 1. Speech Oscilloscope + 300ms SLA Bars */
+    if(traceActive)traceProg=Math.min(1,traceProg+0.045);
+    else if(traceProg<1)traceProg=Math.min(1,traceProg+0.06);
+
+    /* 1. Speech Oscilloscope + Recorded 268ms Trace vs 300ms SLA */
     x1.clearRect(0,0,360,145);
-    x1.strokeStyle="rgba(248,113,113,0.45)";x1.lineWidth=1.2;x1.beginPath();
-    for(var i=0;i<360;i+=4){var y=48+Math.sin(i*0.04+t)*14+Math.sin(i*0.42+t*5)*(nv*0.26);i===0?x1.moveTo(i,y):x1.lineTo(i,y)}x1.stroke();
-    x1.strokeStyle="#e5c17b";x1.lineWidth=2.2;x1.beginPath();
-    for(var i=0;i<360;i+=3){var y=48+Math.sin(i*0.04+t)*22*Math.sin(i*0.01);i===0?x1.moveTo(i,y):x1.lineTo(i,y)}x1.stroke();
-    /* Latency bars vs 300ms line */
-    var bars=[{l:"VAD",w:24,c:"#38bdf8"},{l:"ASR",w:128,c:"#e5c17b"},{l:"TTS",w:88,c:"#34d399"}];
-    var cx=16;bars.forEach(function(b){x1.fillStyle=b.c;x1.fillRect(cx,106,b.w,14);cx+=b.w+2});
-    x1.strokeStyle="#f87171";x1.lineWidth=1.5;x1.beginPath();x1.moveTo(316,96);x1.lineTo(316,130);x1.stroke();
-    x1.fillStyle="#f87171";x1.font="700 9px JetBrains Mono";x1.fillText("300ms",295,140);
+    x1.strokeStyle="rgba(248,113,113,0.42)";x1.lineWidth=1.1;x1.beginPath();
+    for(var i=0;i<360;i+=4){var y=44+Math.sin(i*0.04+t)*13+Math.sin(i*0.42+t*5)*(nv*0.24);i===0?x1.moveTo(i,y):x1.lineTo(i,y)}x1.stroke();
+    x1.strokeStyle="#e5c17b";x1.lineWidth=2.1;x1.beginPath();
+    for(var i=0;i<360;i+=3){var y=44+Math.sin(i*0.04+t)*20*Math.sin(i*0.01);i===0?x1.moveTo(i,y):x1.lineTo(i,y)}x1.stroke();
+    var bars=[{l:"VAD 22",w:22,c:"#38bdf8"},{l:"ASR 138",w:138,c:"#e5c17b"},{l:"PHN 52",w:52,c:"#a78bfa"},{l:"TTS 56",w:56,c:"#34d399"}];
+    var cx=16;
+    bars.forEach(function(b){
+      var bw=b.w*traceProg;
+      x1.fillStyle=b.c;x1.fillRect(cx,98,bw,14);
+      x1.fillStyle="#94a3b8";x1.font="600 8.5px JetBrains Mono";
+      if(traceProg>0.6)x1.fillText(b.l,cx,93);
+      cx+=b.w+2;
+    });
+    x1.strokeStyle="#f87171";x1.lineWidth=1.5;x1.beginPath();x1.moveTo(316,88);x1.lineTo(316,122);x1.stroke();
+    x1.fillStyle="#f87171";x1.font="700 9px JetBrains Mono";x1.fillText("300ms SLA",285,134);
 
-    /* 2. RAG Cosine Gate */
+    /* 2. RAG Analog Cosine Needle + Candidate Chunks */
     x2.clearRect(0,0,360,145);
-    var tx=20+320*th,pass=score>=th;
-    x2.fillStyle="rgba(255,255,255,0.06)";x2.fillRect(20,58,320,26);
-    x2.fillStyle=pass?"#34d399":"#f87171";x2.fillRect(20,58,320*score,26);
-    x2.strokeStyle="#e5c17b";x2.lineWidth=2;x2.beginPath();x2.moveTo(tx,42);x2.lineTo(tx,98);x2.stroke();
-    x2.fillStyle="#f8fafc";x2.font="700 10.5px JetBrains Mono";
-    x2.fillText(pass?"SHUTTER OPEN -> CITED PASSAGE":"SHUTTER CLOSED -> ABSTAINED",20,30);
+    var gx=76,gy=92,gr=54,pass=score>=th;
+    x2.strokeStyle="rgba(255,255,255,0.14)";x2.lineWidth=6;x2.beginPath();x2.arc(gx,gy,gr,Math.PI,0);x2.stroke();
+    var thAng=Math.PI+(th*Math.PI);
+    x2.strokeStyle="#e5c17b";x2.lineWidth=2;x2.beginPath();x2.moveTo(gx+Math.cos(thAng)*(gr-8),gy+Math.sin(thAng)*(gr-8));x2.lineTo(gx+Math.cos(thAng)*(gr+7),gy+Math.sin(thAng)*(gr+7));x2.stroke();
+    var scAng=Math.PI+(score*Math.PI);
+    x2.strokeStyle=pass?"#34d399":"#f87171";x2.lineWidth=2.5;x2.beginPath();x2.moveTo(gx,gy);x2.lineTo(gx+Math.cos(scAng)*(gr-4),gy+Math.sin(scAng)*(gr-4));x2.stroke();
+    x2.fillStyle="#f8fafc";x2.font="700 11px JetBrains Mono";x2.fillText("cos "+score.toFixed(2),gx-26,gy+18);
+    /* Candidate chunks on right */
+    chunks.forEach(function(cv,idx){
+      var cy=26+idx*34,ok=cv>=th;
+      x2.fillStyle="rgba(255,255,255,0.06)";x2.fillRect(158,cy,184,22);
+      x2.fillStyle=ok?"rgba(52,211,153,0.75)":"rgba(248,113,113,0.55)";x2.fillRect(158,cy,184*cv,22);
+      x2.fillStyle="#f8fafc";x2.font="600 9.5px JetBrains Mono";
+      x2.fillText("DOC #"+(402-idx*140)+" · "+cv.toFixed(2)+(ok?" PASS":" REJ"),164,cy+15);
+    });
 
-    /* 3. LiDAR + Dynamic RRT* Obstacle Avoidance */
+    /* 3. LiDAR Raycast + Obstacle-Avoiding RRT* Polyline */
     x3.clearRect(0,0,360,145);
-    var ang=Math.atan2(ly-72,lx-40);
-    x3.fillStyle="rgba(56,189,248,0.14)";x3.beginPath();x3.moveTo(40,72);x3.arc(40,72,260,ang-0.36,ang+0.36);x3.closePath();x3.fill();
-    x3.strokeStyle="#e5c17b";x3.setLineDash([4,4]);x3.lineWidth=2;x3.beginPath();x3.moveTo(40,72);
-    var bendY=obs.length?(obs[obs.length-1].y<72?118:24):50;
-    x3.quadraticCurveTo((40+lx)/2,bendY,lx,ly);x3.stroke();x3.setLineDash([]);
-    obs.forEach(function(o){x3.fillStyle="#f87171";x3.fillRect(o.x-7,o.y-7,14,14)});
-    x3.fillStyle="#38bdf8";x3.beginPath();x3.arc(40,72,6,0,Math.PI*2);x3.fill();
+    var rx=36,ry=72,baseAng=Math.atan2(ly-ry,lx-rx);
+    /* Multi-ray LiDAR sweep with real obstacle intersection */
+    for(var r=-6;r<=6;r++){
+      var ra=baseAng+r*0.055,maxD=270;
+      obs.forEach(function(o){
+        var dx=Math.cos(ra),dy=Math.sin(ra),fx=rx-o.x,fy=ry-o.y;
+        var b=2*(fx*dx+fy*dy),c=fx*fx+fy*fy-o.r*o.r,disc=b*b-4*c;
+        if(disc>=0){var tHit=(-b-Math.sqrt(disc))/2;if(tHit>0&&tHit<maxD)maxD=tHit}
+      });
+      x3.strokeStyle="rgba(56,189,248,0.22)";x3.lineWidth=1;
+      x3.beginPath();x3.moveTo(rx,ry);x3.lineTo(rx+Math.cos(ra)*maxD,ry+Math.sin(ra)*maxD);x3.stroke();
+      if(maxD<269){x3.fillStyle="#38bdf8";x3.fillRect(rx+Math.cos(ra)*maxD-1.5,ry+Math.sin(ra)*maxD-1.5,3,3)}
+    }
+    /* Compute obstacle-avoiding waypoints */
+    var pts=[{x:rx,y:ry}];
+    obs.slice().sort(function(a,b){return a.x-b.x}).forEach(function(o){
+      var lineY=ry+(ly-ry)*((o.x-rx)/Math.max(1,lx-rx));
+      if(Math.abs(o.y-lineY)<22){pts.push({x:o.x,y:o.y+(o.y>72?-24:24)})}
+    });
+    pts.push({x:lx,y:ly});
+    x3.strokeStyle="#e5c17b";x3.setLineDash([4,3]);x3.lineWidth=2;x3.beginPath();
+    pts.forEach(function(p,i){i===0?x3.moveTo(p.x,p.y):x3.lineTo(p.x,p.y)});x3.stroke();x3.setLineDash([]);
+    obs.forEach(function(o){x3.fillStyle="#f87171";x3.beginPath();x3.arc(o.x,o.y,o.r,0,Math.PI*2);x3.fill()});
+    x3.fillStyle="#38bdf8";x3.beginPath();x3.arc(rx,ry,6,0,Math.PI*2);x3.fill();
     x3.fillStyle="#f97316";x3.beginPath();x3.arc(lx,ly,7+Math.sin(t*2)*2,0,Math.PI*2);x3.fill();
     requestAnimationFrame(tick);
   }
@@ -600,17 +645,24 @@ document.addEventListener("keydown",function(e){
     fragmentShader:[
       "uniform sampler2D envA;uniform sampler2D envB;uniform float uMix;uniform float uTime;uniform float uFresnelBias;uniform vec3 uTint;",
       "varying vec3 vNormal;varying vec3 vViewPos;",
+      "vec3 sampleBlurred(sampler2D t, vec2 uv){",
+      "  vec2 o=vec2(0.012,0.012);",
+      "  vec3 c=texture2D(t,uv).rgb*0.4;",
+      "  c+=texture2D(t,uv+vec2(o.x,0.0)).rgb*0.15;c+=texture2D(t,uv-vec2(o.x,0.0)).rgb*0.15;",
+      "  c+=texture2D(t,uv+vec2(0.0,o.y)).rgb*0.15;c+=texture2D(t,uv-vec2(0.0,o.y)).rgb*0.15;",
+      "  return c;",
+      "}",
       "void main(){",
       "  vec3 N=normalize(vNormal);vec3 V=normalize(vViewPos);",
       "  vec3 R=reflect(-V,N);",
       "  vec2 uv=vec2(atan(R.z,R.x)/6.2832+0.5,asin(clamp(R.y,-1.0,1.0))/3.1416+0.5);",
-      "  vec3 e1=texture2D(envA,uv).rgb;vec3 e2=texture2D(envB,uv).rgb;",
-      "  vec3 env=mix(e1,e2,uMix);",
+      "  vec3 env=mix(sampleBlurred(envA,uv),sampleBlurred(envB,uv),uMix);",
       "  float lum=dot(env,vec3(0.299,0.587,0.114));",
-      "  vec3 metal=mix(vec3(lum),env,0.45)*1.45+0.12;",
-      "  float fr=pow(1.0-max(dot(N,V),0.0),3.8)+uFresnelBias*0.18;",
-      "  vec3 irid=0.5+0.5*cos(6.28318*(fr+vec3(0.0,0.33,0.67)+uTime*0.04));",
-      "  vec3 col=mix(metal,irid*uTint*1.35,clamp(fr,0.0,0.75));",
+      "  vec3 spec=vec3(pow(max(dot(N,normalize(vec3(0.5,0.7,1.0))),0.0),24.0))*0.9;",
+      "  vec3 metal=mix(vec3(lum),env,0.28)*1.55+spec+0.08;",
+      "  float fr=pow(1.0-max(dot(N,V),0.0),4.2);",
+      "  vec3 rim=mix(vec3(0.88,0.92,0.98),uTint*1.2,0.55);",
+      "  vec3 col=mix(metal,rim,clamp(fr*uFresnelBias,0.0,0.82));",
       "  gl_FragColor=vec4(col,1.0);",
       "}"
     ].join("\n")
@@ -649,7 +701,14 @@ document.addEventListener("keydown",function(e){
     try{var A=window.AudioContext||window.webkitAudioContext;if(A){var c=new A(),o=c.createOscillator(),gn=c.createGain();o.frequency.setValueAtTime(220,c.currentTime);o.frequency.exponentialRampToValueAtTime(660,c.currentTime+0.35);gn.gain.setValueAtTime(0.08,c.currentTime);gn.gain.exponentialRampToValueAtTime(0.001,c.currentTime+0.9);o.connect(gn);gn.connect(c.destination);o.start();o.stop(c.currentTime+0.95)}}catch(_){}
   };
 
-  function resize(){var w=canvas.clientWidth,h=canvas.clientHeight||660;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}
+  function resize(){
+    var w=canvas.clientWidth,h=canvas.clientHeight||660;
+    renderer.setSize(w,h,false);
+    camera.aspect=w/h;
+    if(w>=960){camera.setViewOffset(w,h,160,0,w,h)}
+    else{camera.clearViewOffset()}
+    camera.updateProjectionMatrix();
+  }
   window.addEventListener("resize",resize);resize();
   function anim(){
     t+=0.014;se*=0.96;tx+=(mx-tx)*0.05;ty+=(my-ty)*0.05;
@@ -665,13 +724,21 @@ document.addEventListener("keydown",function(e){
       if(hits.length){hovIdx=hits[0].object.userData.idx;canvas.style.cursor="pointer";tip.style.display="block";tip.textContent=hits[0].object.userData.label}
       else{hovIdx=-1;canvas.style.cursor="grab";tip.style.display="none"}
     }
+    var dockTarget=new THREE.Vector3(1.75,0.1,2.0);
     nodes.forEach(function(n,i){
       var act=(i===activeIdx),hov=(i===hovIdx);
-      var sc=act?1.75:hov?1.45:0.85;
+      var targetPos=act?dockTarget:n.userData.basePos;
+      n.position.lerp(targetPos,0.08);
+      var ripple=hov?Math.sin(t*18)*0.12:0;
+      var sc=(act?1.75:hov?1.42:0.85)+ripple;
       n.scale.set(sc,sc,sc);
       n.material.opacity=act?1.0:hov?0.95:0.35;
-      n.rotation.y=t*(act?1.6:0.7);
+      n.rotation.y=act?0:t*0.7;
+      n.rotation.x=act?0:t*0.3;
       lines[i].material.opacity=act?0.85:hov?0.6:0.14;
+      var lp=lines[i].geometry.attributes.position.array;
+      lp[3]=n.position.x;lp[4]=n.position.y;lp[5]=n.position.z;
+      lines[i].geometry.attributes.position.needsUpdate=true;
     });
     renderer.render(scene,camera);requestAnimationFrame(anim);
   }
