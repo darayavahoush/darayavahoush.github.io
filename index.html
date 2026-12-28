@@ -201,7 +201,7 @@ a{color:inherit}
 
 /* Visual Tiles (Unobstructed 16:9 Video + Machined Footer) */
 .tile-img{position:relative;aspect-ratio:16/9;background:#020305;cursor:pointer;overflow:hidden;border-bottom:1px solid var(--seam)}
-.c8 .tile-img{aspect-ratio:21/9}
+.c12 .tile-img{aspect-ratio:21/9}
 .tile-img img,.tile-img video{width:100%;height:100%;object-fit:cover;object-position:top center;display:block;transition:transform .35s ease}
 .cell:hover .tile-img img,.cell:hover .tile-img video{transform:scale(1.02)}
 .tile-body{padding:16px;display:flex;flex-direction:column;gap:8px;position:relative;z-index:2}
@@ -382,10 +382,10 @@ a{color:inherit}
   </div>
 
   <div class="sec-hdr">
-    <h2 class="t-32">Shipped Systems</h2>
-    <span class="t-11" style="color:var(--body)">12 PROJECTS · CLICK ANY TILE TO ENLARGE</span>
+    <h2 class="t-32">Shipped Systems — Organized by Vision</h2>
+    <span class="t-11" style="color:var(--body)">3 CHAPTERS · 12 SYSTEMS · CLICK ANY CARD FOR FULL STORY</span>
   </div>
-  <div class="plate" id="bento"></div>
+  <div id="bento"></div>
 
   <div class="sec-hdr" style="margin-top:48px">
     <h2 class="t-32">Experience &amp; Resumes</h2>
@@ -705,31 +705,48 @@ SYSTEMS.forEach(function(s,idx){
 });
 selectSystem(0);
 
+var CHAPTERS=[
+  {title:"CHAPTER I // HUMAN-CENTERED AI & ACCESSIBILITY",why:"Motivation: Safe, culturally grounded AI for Indian students, pediatric speech clinics, and neurodivergent care.",ids:["nriti","vaaksudhi","vaakify","intheirworld"],spans:["c6","c6","c6","c6"]},
+  {title:"CHAPTER II // RELIABLE ENTERPRISE AI & GUARDRAILS",why:"Motivation: Making LLMs citation-locked, cost-effective, and verifiable where hallucinations carry real stakes.",ids:["nivesh","kelvin","nyayai"],spans:["c4","c4","c4"]},
+  {title:"CHAPTER III // AUTONOMOUS ROBOTICS, SWARMS & EDGE VISION",why:"Motivation: Bringing physical intelligence, sensor fusion, and sub-50ms perception from simulation to edge hardware.",ids:["firebot","aegis","tripwire","arm","geco"],spans:["c12","c6","c6","c6","c6"]}
+];
+
 var bento=document.getElementById("bento");
-SYSTEMS.forEach(function(s,idx){
-  var imgSrc=s.gallery?s.gallery[0].src:s.img,tabs='';
-  if(s.gallery){
-    tabs='<div class="gtabs">'+s.gallery.map(function(g,gi){
-      return '<button type="button" class="gtab'+(gi===0?' active':'')+'" onclick="event.stopPropagation();swapTile('+idx+','+gi+')">'+g.title+'</button>';
-    }).join('')+'</div>';
-  }
-  var lks='';
-  if(s.live)lks+='<a class="primary" href="'+s.live+'" target="_blank" rel="noopener">LIVE ↗</a>';
-  lks+='<a href="'+G+s.code+'" target="_blank" rel="noopener">CODE</a>';
+CHAPTERS.forEach(function(ch){
   bento.insertAdjacentHTML("beforeend",
-    '<div class="cell '+s.span+'" id="tile-'+s.id+'">'+
-      '<div class="tile-img" onclick="openSpotlight('+idx+')">'+
-        tabs+
-        '<video id="tvid-'+idx+'" autoplay loop muted playsinline preload="metadata" poster="'+imgSrc+'" src="assets/videos/'+s.id+'.mp4"></video>'+
-        '<img id="timg-'+idx+'" src="'+imgSrc+'" alt="'+s.t+'" style="display:none">'+
-      '</div>'+
-      '<div class="tile-body">'+
-        '<div class="tile-top"><h3 class="t-20">'+s.t+'</h3><span class="t-11" style="color:var(--gold)">'+s.status+' · '+s.lat+'</span></div>'+
-        '<p class="t-13 tile-desc">'+s.d+'</p>'+
-        '<div class="tile-foot"><span class="t-11 num" style="color:var(--mut)">'+s.scl+' · '+s.prv+'</span><div class="tile-links"><button type="button" class="primary" onclick="openSpotlight('+idx+')">DEEP DIVE ↗</button>'+lks+'</div></div>'+
-      '</div>'+
-    '</div>'
+    '<div style="margin:24px 0 12px"><div class="t-11" style="color:var(--gold)">'+ch.title+'</div><div class="t-13" style="color:var(--body);margin-top:4px">'+ch.why+'</div></div>'+
+    '<div class="plate" id="ch-'+ch.title.slice(0,10).replace(/\W/g,"")+'"></div>'
   );
+  var chPlate=bento.lastElementChild;
+  ch.ids.forEach(function(pid,ci){
+    var idx=SYSTEMS.findIndex(function(x){return x.id===pid});
+    if(idx<0)return;
+    var s=SYSTEMS[idx],span=ch.spans[ci],imgSrc=s.gallery?s.gallery[0].src:s.img,tabs='';
+    if(s.gallery){
+      tabs='<div class="gtabs">'+s.gallery.map(function(g,gi){
+        return '<button type="button" class="gtab'+(gi===0?' active':'')+'" onclick="event.stopPropagation();swapTile('+idx+','+gi+')">'+g.title+'</button>';
+      }).join('')+'</div>';
+    }
+    var lks='';
+    if(s.live)lks+='<a class="primary" href="'+s.live+'" target="_blank" rel="noopener">LIVE ↗</a>';
+    lks+='<a href="'+G+s.code+'" target="_blank" rel="noopener">CODE</a>';
+    chPlate.insertAdjacentHTML("beforeend",
+      '<div class="cell '+span+'" id="tile-'+s.id+'" style="display:flex;flex-direction:column">'+
+        '<div class="tile-img" onclick="openSpotlight('+idx+')">'+
+          tabs+
+          '<video id="tvid-'+idx+'" autoplay loop muted playsinline preload="metadata" poster="'+imgSrc+'" src="assets/videos/'+s.id+'.mp4"></video>'+
+          '<img id="timg-'+idx+'" src="'+imgSrc+'" alt="'+s.t+'" style="display:none">'+
+        '</div>'+
+        '<div class="tile-body" style="flex:1;justify-content:space-between">'+
+          '<div>'+
+            '<div class="tile-top"><h3 class="t-20">'+s.t+'</h3><span class="t-11" style="color:var(--gold)">'+s.status+' · '+s.lat+'</span></div>'+
+            '<p class="t-13 tile-desc" style="margin-top:6px">'+s.d+'</p>'+
+          '</div>'+
+          '<div class="tile-foot"><span class="t-11 num" style="color:var(--mut)">'+s.scl+' · '+s.prv+'</span><div class="tile-links"><button type="button" class="primary" onclick="openSpotlight('+idx+')">DEEP DIVE ↗</button>'+lks+'</div></div>'+
+        '</div>'+
+      '</div>'
+    );
+  });
 });
 function swapTile(idx,gi){
   var s=SYSTEMS[idx],g=s.gallery[gi],im=document.getElementById("timg-"+idx),vd=document.getElementById("tvid-"+idx);
